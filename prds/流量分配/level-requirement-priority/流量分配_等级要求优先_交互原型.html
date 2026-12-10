@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投流计划及团队设置 · 等级要求优先方案（交互原型）</title>
+<style>
+  :root{--blue:#2f6fed;--blue-d:#1f4fbb;--bg:#f4f6fa;--card:#fff;--line:#e5e9f0;--txt:#1f2937;--sub:#6b7280;--ok:#0e9f6e;--err:#dc2626;--new:#fff7ed}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .topbar{background:#2b5fcc;color:#fff;padding:9px 20px;display:flex;justify-content:space-between;font-size:12px}
+  .topbar b{font-size:14px;font-weight:600}
+  .wrap{max-width:1800px;margin:14px auto;padding:0 16px}
+  .filter{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  select,input[type=number]{border:1px solid #d1d5db;border-radius:5px;padding:3px 6px;font:inherit;font-size:11.5px;color:var(--txt);background:#fff}
+  input[type=number]{width:52px}
+  button{border:0;border-radius:5px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-d)}
+  .btn-g{background:#f3f5f9;color:#374151;border:1px solid var(--line)}
+  .btn-w{background:#fff7ed;color:#b45309;border:1px solid #fed7aa}
+  #mainTable th .rst{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:#6b7280;font-size:10px;font-weight:400;cursor:pointer;background:#fff;vertical-align:middle}
+  #mainTable th .rst:hover{color:var(--blue);border-color:#93b4ee;background:#f5f9ff}
+  .btn-mini{background:#fff;color:#b45309;border:1px solid #fed7aa;padding:2px 7px;font-size:11px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden}
+  .card-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+  .card-h .title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .cnt{font-size:11px;color:var(--sub);background:#eef1f6;padding:1px 7px;border-radius:9px;font-weight:400}
+  .meta{font-size:11px;color:var(--sub);margin-top:2px}
+  .side{display:grid;grid-template-columns:186px 1fr;gap:14px}
+  .sidebox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .sidebox .k{color:var(--sub);font-size:11px}.sidebox .v{font-size:13px;margin:2px 0 8px}
+  .zones{display:grid;grid-template-columns:minmax(720px,1.45fr) minmax(430px,.85fr);gap:14px;align-items:start}
+  @media(max-width:1300px){.zones{grid-template-columns:1fr}.side{grid-template-columns:1fr}}
+  .tblock{border-bottom:1px solid var(--line);padding:10px 14px}
+  .tblock:last-child{border-bottom:none}
+  .tb-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .tb-head .nm{font-weight:600;font-size:13px}
+  .tag{font-size:10.5px;padding:1px 7px;border-radius:9px}
+  .tag.buy{background:#f3e8ff;color:#7c3aed}.tag.free{background:#dcfce7;color:#15803d}
+  .tb-head .add{margin-left:auto}
+  .tb-upper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+  .fld .k{display:block;font-size:10.5px;color:var(--sub)}
+  .fld .v{display:block;font-size:12px}
+  .reqs{margin-top:7px;padding-left:8px;border-left:2px solid #fed7aa}
+  .reqline{display:flex;align-items:center;gap:6px;padding:3px 0;flex-wrap:wrap}
+  .reqline .lbl{font-size:10.5px;color:#b45309;width:46px}
+  .nostatus{font-size:11.5px;color:var(--sub);padding:4px 0 2px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10.5px}
+  .pill.on{background:#dcfce7;color:#15803d}.pill.off{background:#f3f4f6;color:#6b7280}
+  .pill.cap{background:#fee2e2;color:#b91c1c}
+  table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+  th{background:#f7f9fc;color:#4b5563;font-weight:600;font-size:11px}
+  td.left,th.left{text-align:left}
+  .tiny{display:block;color:var(--sub);font-size:10.5px}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  @media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+  .pad{padding:12px 14px}
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.8;max-height:300px;overflow:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  .step{color:#9ca3af}.hit{color:var(--blue)}.cap{color:var(--err)}.wb{color:#0891b2}
+  .route-p{color:#7c3aed;font-weight:600}.route-c{color:var(--ok);font-weight:600}
+  .kpi{display:flex;gap:8px;flex-wrap:wrap}
+  .kpi div{background:#f7f9fc;border:1px solid var(--line);border-radius:6px;padding:7px 11px;min-width:96px}
+  .kpi b{display:block;font-size:16px;color:var(--blue)}
+  .kpi span{font-size:10.5px;color:var(--sub)}
+  .eq{margin-top:10px;padding:8px 11px;border-radius:6px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:12px}
+  .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:8px 11px;border-radius:6px;font-size:11.5px;margin-top:10px}
+
+  /* ===== 编辑模式（复刻「编辑渠道投流计划」截图） ===== */
+  .mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:22px}
+  .mask.open{display:flex}
+  .modal{background:#fff;border-radius:8px;width:min(1240px,97vw);max-height:93vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+  .modal-h{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;position:sticky;top:0;background:#fff;z-index:2}
+  .modal-h .x{color:var(--sub);cursor:pointer;font-size:16px;margin-left:14px}
+  .modal-b{padding:14px 22px}
+  .modal-f{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:#fafbfc;position:sticky;bottom:0}
+  .formrow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-bottom:9px}
+  .formrow .lb{text-align:right;color:#374151;font-size:12px}
+  .formrow .field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .formrow input[type=text],.formrow input[type=number],.formrow input[type=date],.formrow select{border:1px solid #d1d5db;border-radius:5px;padding:5px 8px;font:inherit;font-size:12px}
+  .formrow .wide{width:min(760px,70vw)}
+  .radio{display:inline-flex;align-items:center;gap:4px;margin-right:14px;font-size:12px}
+  .radio input{accent-color:var(--blue)}
+  .etable th,.etable td{border:1px solid #eef1f5;font-size:11px;padding:6px 7px;vertical-align:top}
+  .etable th{background:#fafbfc;white-space:nowrap}
+  .etable input[type=number]{width:56px;padding:3px 5px;font-size:11px}
+  .etable select{max-width:136px;padding:3px 4px;font-size:11px}
+  .etable .newcol{background:#fff7ed;color:#b45309}
+  .etable .newcell{background:#fffaf3}
+  .seg{display:inline-flex;border:1px solid #d1d5db;border-radius:4px;overflow:hidden;margin-top:4px}
+  .seg button{padding:2px 9px;border-radius:0;font-size:10.5px;background:#fff;color:#374151;border:0;cursor:pointer}
+  .seg button.on{background:#e8f0ff;color:var(--blue)}
+  .ro-weight{display:inline-block;min-width:48px;padding:3px 6px;text-align:right;border:1px dashed #d1d5db;border-radius:5px;background:#fafbfc;color:#6b7280;font-size:11.5px}
+  .sw{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap;cursor:pointer}
+  .sw input{accent-color:var(--blue)}
+  .erow{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:5px;padding:5px 6px;background:#fff7ed;border:1px solid #fed7aa;border-radius:5px}
+  .erow .lbl2{font-size:10.5px;color:#b45309}
+  .mini-btn{padding:1px 6px;font-size:10.5px;background:#fff;color:var(--err);border:1px solid #fecaca;border-radius:4px;cursor:pointer}
+  .addlnk{display:inline-block;margin-top:5px;color:var(--blue);font-size:11px;cursor:pointer}
+  .del{color:var(--err);cursor:pointer;font-size:11px}
+  .reqedit-row td{background:#fffaf3;border-bottom:2px solid #fed7aa;padding:8px 12px}
+  .reqedit-title{font-size:11.5px;font-weight:600;color:#b45309;margin-bottom:4px}
+  .reqedit-title span{font-weight:400;color:#92400e;font-size:10.5px;margin-left:8px}
+  .hint{font-size:11px;color:var(--sub);margin:8px 0}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:6px;font-size:12px;z-index:80;display:none}
+
+  /* ===== 查看态：团队对齐总表（只读） + 等级要求子行 ===== */
+  #mainTable th{position:sticky;top:0;z-index:1}
+  #mainTable .team-row td{background:#fff}
+  #mainTable .team-row:hover td{background:#fafbfc}
+  #mainTable .req-row td{background:#fffaf3;border-bottom:1px solid #fed7aa;padding:5px 10px;font-size:11px;color:#92400e}
+  #mainTable .req-row td.req-pad{background:#fff;border-bottom:1px solid var(--line);padding:0}
+  #mainTable .req-row .reqrow-label{display:inline-block;margin-right:8px;font-weight:600;color:#b45309;white-space:nowrap}
+  .req-item{display:inline-block;margin:1px 12px 1px 0;padding:1px 6px;border:1px solid #fed7aa;border-radius:4px;background:#fff}
+  .req-item .pill{margin-left:4px}
+</style>
+</head>
+<body>
+<div class="topbar"><b>营销 CRM / 管理员后台</b><span>投流计划管理 · 等级要求优先方案（交互原型 · 不连接线上系统）</span></div>
+<div class="wrap">
+
+  <div class="filter">
+    <span>平台</span><select><option>百度</option></select>
+    <span>渠道</span><select><option>百度大搜_自建站</option></select>
+    <span>团队</span><select><option>请选择团队</option></select>
+    <span>状态</span><select><option>请选择状态</option></select>
+    <button class="btn-g">搜索</button><button class="btn-g">重置</button>
+    <button class="btn-p" style="margin-left:auto">＋ 新增计划</button>
+  </div>
+
+  <div class="side">
+    <div class="sidebox">
+      <div class="k">投流计划</div><div class="v"><b>百度大搜_自建站</b> <span class="pill on">开启</span></div>
+      <div class="k">平台</div><div class="v">百度</div>
+      <div class="k">渠道</div><div class="v">百度大搜_自建站</div>
+      <div class="k">流量类型</div><div class="v">搜索-投放</div>
+      <div class="k">投流日期</div><div class="v">2026/11/25开始 · 30/7/天</div>
+      <div class="k">状态</div><div class="v">生效中</div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-h">
+        <div><div class="title">团队流量权重配置 <span class="cnt">团队数：9</span></div><div class="meta">今日预计加粉总数：750</div></div>
+        <div class="acts"><button class="btn-g" onclick="openEdit()">编辑计划</button></div>
+      </div>
+      <div style="padding:8px 14px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:12px;color:#4b5563">
+        <b>团队流量权重配置</b>　只读展示：左右按流量组对齐；等级要求在团队行下方呈现（不改动上表结构）；配置修改请点「编辑计划」
+      </div>
+      <div style="overflow:auto;max-height:640px">
+      <table id="mainTable">
+        <thead><tr>
+          <th class="left">服务团队</th>
+          <th>加粉采买量 / 上限</th><th>单价</th><th>权重</th><th>生效时段</th><th>接流状态</th>
+          <th>实时占比</th><th>实时统计 <span class="rst" onclick="resetAll()" title="重置统计"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M13.4 7.2A5.5 5.5 0 1 0 13 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.6 3.6v3.9H9.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>重置</span></th><th>累计统计</th><th>累计加粉</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 编辑模式：编辑渠道投流计划（复刻截图 + 新增等级设置 / 免费上限） ============ -->
+<div class="mask" id="editMask">
+  <div class="modal">
+    <div class="modal-h"><span>编辑渠道投流计划</span><span><span class="x" onclick="closeEdit()" title="全屏">⛶</span><span class="x" onclick="closeEdit()" title="关闭">✕</span></span></div>
+    <div class="modal-b">
+      <div class="formrow"><span class="lb">平台</span><div class="field"><select class="wide"><option>百度营销</option></select></div></div>
+      <div class="formrow"><span class="lb"><span class="req">*</span>渠道</span><div class="field"><select class="wide"><option>百度大搜_自建站</option></select></div></div>
+      <div class="formrow"><span class="lb"><span class="req">*</span>流量类型</span><div class="field"><label class="radio"><input type="radio" name="flowtype" checked>合作流量</label><label class="radio"><input type="radio" name="flowtype">商业流量</label></div></div>
+      <div class="formrow"><span class="lb"><span class="req">*</span>预计加粉数</span><div class="field"><input type="number" value="750" style="width:90px"> 人/日</div></div>
+      <div class="formrow"><span class="lb"><span class="req">*</span>投流开始时间</span><div class="field"><input type="date" value="2026-11-13"></div></div>
+
+      <table class="etable" id="editTable" style="margin-top:14px">
+        <thead><tr>
+          <th class="left">团队<span class="req">*</span></th>
+          <th>类型<span class="req">*</span></th>
+          <th>单价</th>
+          <th>上限/推送数量</th>
+          <th>权重 <span style="color:#9ca3af">ⓘ</span></th>
+          <th class="newcol">等级设置（新增）<span style="color:#b45309">ⓘ</span></th>
+          <th>生效时段 <span style="color:#9ca3af">ⓘ</span></th>
+          <th>实时占比 <span style="color:#9ca3af">ⓘ</span></th>
+          <th>操作</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="addlnk" style="text-align:center;border:1px solid var(--line);border-radius:5px;padding:7px;margin-top:8px;color:var(--sub)" onclick="addEditTeam()">＋ 增加团队</div>
+      <div class="hint">修改采买计划单价和采买上限第二天生效；修改计划类型时，如果计划正在执行也第二天生效。<br>新增：<b>免费分配</b>行勾选「开启免费上限」后再填数量，且免费团队<b>仅有人工权重</b>（无系统权重）；采买计划处于「<b>系统</b>」模式时系统权重由系统计算、<b>不可修改</b>，切到「人工」才可编辑；<b>等级设置</b>开启后在该行下方展开操作区，先选比较符（大于/大于等于/等于/小于/小于等于）再选等级（L4/L3/L2/L1/none），可添加多条，避免主表过宽。</div>
+      <div class="formrow"><span class="lb"><span class="req">*</span>状态</span><div class="field"><label class="radio"><input type="radio" name="planstate" checked>生效中</label><label class="radio"><input type="radio" name="planstate">关闭</label></div></div>
+    </div>
+    <div class="modal-f"><button class="btn-g" onclick="closeEdit()">取消</button><button class="btn-p" onclick="saveEdit()">保存修改</button></div>
+  </div>
+</div>
+<div class="toast" id="toastBox"></div>
+
+<script>
+(function(){
+"use strict";
+function R(op,lv,lw,lcap){return {op:op,lv:lv,lw:lw,lcap:lcap,count:0,id:'r'+Math.random().toString(36).slice(2,8)};}
+/* 两步条件：第一步比较符（大于/大于等于/等于/小于/小于等于），第二步等级（L4/L3/L2/L1/none） */
+var OPS=[['gt','大于','>'],['gte','大于等于','≥'],['eq','等于','='],['lt','小于','<'],['lte','小于等于','≤']];
+var LVS=[[4,'L4'],[3,'L3'],[2,'L2'],[1,'L1'],[0,'none']];
+function opOpts(v){return OPS.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('');}
+function lvOpts(v){return LVS.map(function(l){return '<option value="'+l[0]+'"'+(Number(v)===l[0]?' selected':'')+'>'+l[1]+'</option>';}).join('');}
+var T=[
+ {id:'H',name:'流量H组',type:'采买',buy:350,buyNote:'计划流量占比46.67%',price:50,w:242,time:'05:00-22:30',start:5,end:22.5,ratio:'54.63%',live:14,liveRatio:'51.85%',expo:6832,expoRatio:'38.29%',fans:266,
+  reqs:[R('gte',3,80,200)]},
+ {id:'B',name:'流量B组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:4,liveRatio:'14.81%',expo:3303,expoRatio:'18.51%',fans:103,
+  reqs:[R('eq',3,20,100)]},
+ {id:'E',name:'流量E组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
+ {id:'F',name:'流量F组',type:'免费',buy:null,buyNote:'',freeCap:200,price:0,w:80,time:'全天',start:0,end:24,ratio:'18.06%',live:6,liveRatio:'22.22%',expo:3368,expoRatio:'18.88%',fans:128,reqs:[R('gte',2,60,300),R('eq',1,40,50)]},
+ {id:'K',name:'流量K组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
+ {id:'X',name:'流量X组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
+ {id:'G',name:'流量G组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:3,liveRatio:'11.11%',expo:2920,expoRatio:'16.37%',fans:108,reqs:[]},
+ {id:'W',name:'流量W组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
+ {id:'S',name:'流量S组',type:'免费',buy:null,buyNote:'',freeCap:null,price:0,w:1,time:'全天',start:0,end:24,ratio:'0.23%',live:0,liveRatio:'0%',expo:392,expoRatio:'2.2%',fans:17,reqs:[]}
+];
+var S={seq:0,total:0,pri:0,reg:0,fb:0,logs:[]};
+function lv(q){return q===0?'none':'L'+q;}
+function condText(r){
+  var sym={gt:'>',gte:'≥',eq:'=',lt:'<',lte:'≤'}[r.op]||'=';
+  return sym+(Number(r.lv)===0?'none':'L'+r.lv);
+}
+function condLabel(r){return (r.lv===0?'none':'L'+r.lv)+' '+({gt:'大于',gte:'大于等于',eq:'等于',lt:'小于',lte:'小于等于'}[r.op]||'等于');}
+/* 等级序：none=0 < L1 < L2 < L3 < L4；比较符作用于数值 */
+function reqMatch(r,q){
+  var lv=Number(r.lv);
+  switch(r.op){
+    case 'gt':  return q>lv;
+    case 'gte': return q>=lv;
+    case 'lt':  return q<lv;
+    case 'lte': return q<=lv;
+    default:    return q===lv;   // eq
+  }
+}
+function outerCap(t){return t.type==='采买'?t.buy:t.freeCap;}
+function outerCapped(t){var c=outerCap(t);return c!==null && t.live>=c;}
+function reqCapped(r){return r.lcap!==null && r.count>=r.lcap;}
+function inTime(t,h){return h>=t.start && h<t.end;}
+function log(s){S.logs.push('<div>'+s+'</div>');if(S.logs.length>50)S.logs.shift();}
+/* 模拟控制台已移除；接流状态按默认时刻 12:00 计算（落在 H 组 05:00-22:30 时段内） */
+function curHour(){var el=document.getElementById('clock');return el?Number(el.value):12;}
+function least(c,fw,fc){var sw=0,sc=0;c.forEach(function(x){sw+=fw(x);sc+=fc(x);});var b=null,g=-Infinity;c.forEach(function(x){var tg=sw>0?fw(x)/sw:1/c.length,ac=sc>0?fc(x)/sc:0,d=tg-ac;if(d>g){g=d;b=x;}});return b;}
+function reqStatus(t,r){
+  var h=curHour();
+  if(!inTime(t,h)) return ['不在生效时段','pill off'];
+  if(outerCapped(t)) return [t.type==='采买'?'采买量达标归零':'免费上限触顶','pill cap'];
+  if(reqCapped(r)) return ['等级上限触顶','pill cap'];
+  if(t.w===0) return ['权重为 0','pill off'];
+  return ['正常分配 · 优先','pill on'];
+}
+function teamStatus(t){
+  var h=curHour();
+  if(!inTime(t,h)) return ['不在生效时段','pill off'];
+  if(outerCapped(t)) return [t.type==='采买'?'采买量达标归零':'免费上限触顶','pill cap'];
+  if(t.w===0) return ['权重为 0','pill off'];
+  return ['正常分配','pill on'];
+}
+function allocate(q,h){
+  log('<span class="step">—— 第 '+(S.seq+1)+' 次 · 质量 '+lv(q)+' · '+h+':00 ——</span>');
+  var slots=[];
+  T.forEach(function(t){t.reqs.forEach(function(r){if(reqMatch(r,q)) slots.push({t:t,r:r});});});
+  log('<span class="step">[1] 质量判断</span> → '+lv(q)+'；命中候选槽：<span class="hit">'+(slots.length?slots.map(function(s){return s.t.name+'/'+condText(s.r);}).join('、'):'无')+'</span>');
+  var chosen=null,slot=null,route='';
+  if(slots.length){
+    var c=slots.filter(function(s){
+      if(!inTime(s.t,h)){log('<span class="step"> · '+s.t.name+'：时段外，剔除</span>');return false;}
+      if(s.t.w<=0){log('<span class="step"> · '+s.t.name+'：权重 0，剔除</span>');return false;}
+      if(reqCapped(s.r)){log('<span class="cap"> · '+s.t.name+' '+condText(s.r)+'：等级上限 '+s.r.lcap+' 触顶，退出</span>');return false;}
+      if(outerCapped(s.t)){log('<span class="cap"> · '+s.t.name+'：外层上限 '+outerCap(s.t)+' 触顶，剔除</span>');return false;}
+      return true;
+    });
+    if(c.length){
+      slot=least(c,function(s){return s.r.lw;},function(s){return s.r.count;});
+      chosen=slot.t;route='优先通道';
+      log('<span class="step">[2] 优先候选槽</span> → '+c.map(function(s){return s.t.name+'/'+condText(s.r)+':'+s.r.lw;}).join(' / ')+'；按等级权重归一化、最欠量优先');
+      log('<span class="route-p">[3] 选中 '+chosen.name+'（'+condText(slot.r)+'，优先通道）</span>');
+    } else { log('<span class="cap">[2] 命中槽全部触顶/不可承接 → 常规兜底</span>'); }
+  } else { log('<span class="step">[1] 未命中任何等级要求 → 常规通道</span>'); }
+  if(!chosen){
+    var c2=T.filter(function(t){return inTime(t,h)&&t.w>0&&!outerCapped(t);});
+    if(c2.length){
+      chosen=least(c2,function(t){return t.w;},function(t){return t.live;});
+      route=slots.length?'常规兜底':'常规通道';
+      log('<span class="step">[2] 常规候选</span> → '+c2.map(function(t){return t.name+':'+t.w;}).join(' / '));
+      log('<span class="route-c">[3] 选中 '+chosen.name+'（'+route+'）</span>');
+    } else {
+      var c3=T.filter(function(t){return inTime(t,h)&&t.w>0;});
+      if(c3.length){
+        chosen=least(c3,function(t){return t.w;},function(t){return t.live;});
+        route='全部触顶例外';S.fb++;
+        log('<span class="cap">[2] 全部触顶 → 忽略上限重新分配；时段/医生/医助不放开</span>');
+        log('<span class="route-c">[3] 选中 '+chosen.name+'（例外，单独记录）</span>');
+      } else { log('<span class="cap">[2] 时段外且无合格团队 → 本次不分配</span>'); return; }
+    }
+  }
+  chosen.live++;chosen.fans++;S.total++;
+  if(slot){slot.r.count++;S.pri++;}
+  else if(route!=='全部触顶例外'){S.reg++;}
+  log('<span class="wb">[4] 回写外层团队：'+chosen.name+' 实时统计/累计加粉 +1 → 实时 '+chosen.live+'，累计加粉 '+chosen.fans+
+      (slot?'；该条等级已分 '+slot.r.count+'/'+slot.r.lcap:'')+'</span>');
+  if(slot&&reqCapped(slot.r)) log('<span class="cap"> · '+chosen.name+' '+condText(slot.r)+' 等级上限触顶，下次退出该槽</span>');
+  if(outerCapped(chosen)) log('<span class="cap"> · '+chosen.name+' 外层上限触顶，下次退出全部分配</span>');
+  S.seq++;
+}
+function capOpts(v){return '<option value=""'+(v===null?' selected':'')+'>不限</option>'+[50,100,200,350].map(function(n){return '<option value="'+n+'"'+(v===n?' selected':'')+'>'+n+'</option>';}).join('');}
+function render(){
+  /* 查看态全部只读：一个总表，团队行左配置/右统计对齐；
+     等级要求子行仅覆盖「加粉采买量/上限 → 接流状态」5 列（第2~6列），未配置等级要求的团队不显示子行 */
+  document.querySelector('#mainTable tbody').innerHTML=T.map(function(t){
+    var capText = t.type==='采买'
+      ? t.buy+(t.buyNote?'<span class="tiny">'+t.buyNote+'</span>':'')
+      : (t.freeCap===null?'不限':t.freeCap+'<span class="tiny">免费加粉上限</span>');
+    var st=teamStatus(t);
+    var main='<tr class="team-row">'+
+      '<td class="left"><b>'+t.name+'</b> <span class="tag '+(t.type==='采买'?'buy':'free')+'">'+t.type+'</span></td>'+
+      '<td>'+capText+'</td><td>'+t.price+'</td><td>'+t.w+'</td><td>'+t.time+'</td>'+
+      '<td><span class="pill '+st[1]+'">'+st[0]+'</span></td>'+
+      '<td>'+t.ratio+'</td>'+
+      '<td>分配 '+t.live+'<span class="tiny">占比 '+t.liveRatio+'</span></td>'+
+      '<td>曝光 '+t.expo+'<span class="tiny">占比 '+t.expoRatio+'</span></td>'+
+      '<td>'+t.fans+'</td></tr>';
+    if(!t.reqs.length) return main;   // 未配置等级要求：不展示子行
+    var reqHtml=t.reqs.map(function(r,i){
+      var rs=reqStatus(t,r);
+      return '<span class="req-item">要求'+(i+1)+'：<b>'+condText(r)+'</b> · 权重 '+r.lw+
+        ' · 上限 '+(r.lcap===null?'不限':r.lcap)+' · <span class="pill '+rs[1]+'">'+rs[0]+'</span></span>';
+    }).join('');
+    /* 第1列留白，第2~6列（加粉采买量/上限~接流状态）承载等级要求，第7~10列留白 */
+    var sub='<tr class="req-row">'+
+      '<td class="req-pad"></td>'+
+      '<td class="left" colspan="5"><span class="reqrow-label">等级要求</span>'+reqHtml+'</td>'+
+      '<td class="req-pad" colspan="4"></td></tr>';
+    return main+sub;
+  }).join('');
+  /* 模拟控制台 / 决策日志 / 对账观察已在原型中移除；分流逻辑保留但不再渲染这些区域 */
+  ['log','seqLabel','kTotal','kPriority','kRegular','kFallback','eqBox'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    if(id==='log') el.innerHTML=S.logs.join('');
+    else if(id==='seqLabel') el.textContent='已模拟 '+S.seq+' 条';
+    else if(id==='kTotal') el.textContent=S.total;
+    else if(id==='kPriority') el.textContent=S.pri;
+    else if(id==='kRegular') el.textContent=S.reg;
+    else if(id==='kFallback') el.textContent=S.fb;
+    else if(id==='eqBox') el.textContent='外层总分配 '+S.total+' = 常规通道 '+S.reg+' + 优先回写 '+S.pri+' + 全部触顶例外 '+S.fb+(S.total===S.reg+S.pri+S.fb?'  ✓':'  ✗');
+  });
+}
+/* ===== 编辑模式数据：严格复刻「编辑渠道投流计划」截图，再叠加两项新增 =====
+   截图数值：类型 免费分配×8 + 采买计划×1；单价 0 / 50.00；采买行 47.1%、上限353/推送350、系统权重256.30；
+   权重 100/0/系统256.30/100/0/0/120/0/0；时段 00:00-24:00（采买行 05:00-23:00）；实时占比 17.35/0/44.47/17.35/0/0/20.82/0/0%。 */
+var E=[
+ {team:'AIGC运营部-流量A组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',3,80,200)],start:'00:00',end:'24:00',ratio:'17.35%'},
+ {team:'AIGC运营部-流量B组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,  mode:'人工',sys:null,levelOn:true, reqs:[R('eq',3,20,100)],start:'00:00',end:'24:00',ratio:'0%'},
+ {team:'AIGC运营部-流量C组',type:'采买计划',price:50,freeOn:false,freeCap:null,buyRatio:47.1,buyCap:353,buyPush:350,weight:256.3,mode:'系统',sys:256.3,levelOn:false,reqs:[],start:'05:00',end:'23:00',ratio:'44.47%'},
+ {team:'AIGC运营部-流量D组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',2,60,300),R('eq',1,40,50)],start:'00:00',end:'24:00',ratio:'17.35%'},
+ {team:'AIGC运营部-流量E组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
+ {team:'AIGC运营部-流量F组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
+ {team:'AIGC运营部-流量G组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:120,mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'20.82%'},
+ {team:'AIGC运营部-流量H组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
+ {team:'AIGC运营部-流量I组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'}
+];
+function teamOpts(v){var s='';for(var i=0;i<9;i++){var n='AIGC运营部-流量'+'ABCDEFGHI'.charAt(i)+'组';s+='<option value="'+n+'"'+(v===n?' selected':'')+'>'+n+'</option>';}return s;}
+function hourOpts(v){var s='';for(var i=0;i<=24;i++){var x=(i<10?'0':'')+i+':00';s+='<option'+(v===x?' selected':'')+'>'+x+'</option>';}return s;}
+function renderEdit(){
+  document.querySelector('#editTable tbody').innerHTML=E.map(function(e,i){
+    var isBuy=e.type==='采买计划';
+    var capCell = isBuy
+      ? '<input type="number" step="0.1" data-k="buyRatio" data-i="'+i+'" value="'+e.buyRatio+'" style="width:48px"><span>%</span><span class="tiny">上限 '+e.buyCap+'/推送 '+e.buyPush+'</span>'
+      : '<label class="sw"><input type="checkbox" data-k="freeOn" data-i="'+i+'"'+(e.freeOn?' checked':'')+'>开启免费上限</label>'+
+        (e.freeOn?'<div><input type="number" min="1" data-k="freeCap" data-i="'+i+'" value="'+(e.freeCap===null?'':e.freeCap)+'" style="width:62px"><span class="tiny">人/日</span></div>':'<span class="tiny">—</span>');
+    /* 免费分配只有人工权重（可编辑）；采买计划「系统」权重由系统计算、不可修改，「人工」权重可编辑 */
+    var seg='<div class="seg"><button data-k="seg" data-v="系统" data-i="'+i+'" class="'+(e.mode==='系统'?'on':'')+'">系统</button><button data-k="seg" data-v="人工" data-i="'+i+'" class="'+(e.mode==='人工'?'on':'')+'">人工</button></div>';
+    var wCell;
+    if(isBuy && e.mode==='系统'){
+      wCell='<span class="ro-weight">'+(e.sys!==null?e.sys:e.weight)+'</span>'+seg+
+        '<span class="tiny">系统权重（系统计算，不可修改）</span>';
+    }else{
+      wCell='<input type="number" min="0" data-k="weight" data-i="'+i+'" value="'+e.weight+'" style="width:54px">'+
+        (isBuy?seg:'')+'<span class="tiny">人工权重</span>';
+    }
+    var lvCell='<label class="sw"><input type="checkbox" data-k="levelOn" data-i="'+i+'"'+(e.levelOn?' checked':'')+'>开启等级设置</label>'+
+      (e.levelOn?'<span class="tiny">已配置 '+e.reqs.length+' 条</span>':'');
+    var main='<tr>'+
+      '<td class="left"><select data-k="team" data-i="'+i+'">'+teamOpts(e.team)+'</select></td>'+
+      '<td><select data-k="type" data-i="'+i+'"><option'+(e.type==='免费分配'?' selected':'')+'>免费分配</option><option'+(e.type==='采买计划'?' selected':'')+'>采买计划</option></select></td>'+
+      '<td><input type="number" step="0.01" data-k="price" data-i="'+i+'" value="'+e.price+'" style="width:52px"></td>'+
+      '<td>'+capCell+'</td><td>'+wCell+'</td><td class="newcell">'+lvCell+'</td>'+
+      '<td><select data-k="start" data-i="'+i+'">'+hourOpts(e.start)+'</select><select data-k="end" data-i="'+i+'">'+hourOpts(e.end)+'</select></td>'+
+      '<td>'+e.ratio+'</td><td><span class="del" data-k="delTeam" data-i="'+i+'">删除</span></td></tr>';
+    /* 等级设置开启后在模块下方整行展开操作区，避免把主表撑宽 */
+    var sub=e.levelOn ? '<tr class="reqedit-row"><td colspan="9" class="left">'+
+      '<div class="reqedit-title">等级设置 · '+e.team+'　<span>两步选择：先选比较符，再选等级；可创建多条</span></div>'+
+      e.reqs.map(function(r,j){
+        return '<div class="erow">'+
+          '<span class="lbl2">要求'+(j+1)+'</span>'+
+          '<select data-k="op" data-i="'+i+'" data-j="'+j+'">'+opOpts(r.op)+'</select>'+
+          '<select data-k="lv" data-i="'+i+'" data-j="'+j+'">'+lvOpts(r.lv)+'</select>'+
+          '<span class="lbl2">权重</span><input type="number" min="0" data-k="lw" data-i="'+i+'" data-j="'+j+'" value="'+r.lw+'" style="width:48px">'+
+          '<span class="lbl2">上限</span><select data-k="lcap" data-i="'+i+'" data-j="'+j+'">'+capOpts(r.lcap)+'</select>'+
+          '<button class="mini-btn" data-k="delReq" data-i="'+i+'" data-j="'+j+'">删除</button></div>';
+      }).join('')+
+      '<div class="addlnk" data-k="addReq" data-i="'+i+'">＋ 添加等级要求</div></td></tr>' : '';
+    return main+sub;
+  }).join('');
+}
+document.querySelector('#editTable').addEventListener('change',function(ev){
+  var el=ev.target,k=el.getAttribute('data-k');if(!k)return;
+  var i=Number(el.getAttribute('data-i')),j=Number(el.getAttribute('data-j')),e=E[i];if(!e)return;
+  if(k==='team'){e.team=el.value;return;}
+  if(k==='type'){e.type=el.value;e.mode=e.type==='免费分配'?'人工':e.mode;renderEdit();return;}
+  if(k==='price'){e.price=Number(el.value)||0;return;}
+  if(k==='weight'){e.weight=Number(el.value)||0;return;}
+  if(k==='buyRatio'){e.buyRatio=Number(el.value)||0;return;}
+  if(k==='freeOn'){e.freeOn=el.checked; if(e.freeOn&&e.freeCap===null)e.freeCap=200; renderEdit();return;}
+  if(k==='freeCap'){e.freeCap=el.value===''?null:Math.max(1,Number(el.value)||1);return;}
+  if(k==='levelOn'){e.levelOn=el.checked;renderEdit();return;}
+  if(k==='start'){e.start=el.value;return;}
+  if(k==='end'){e.end=el.value;return;}
+  if(k==='op'){e.reqs[j].op=el.value;return;}
+  if(k==='lv'){e.reqs[j].lv=Number(el.value);return;}
+  if(k==='lw'){e.reqs[j].lw=Math.max(0,Number(el.value)||0);return;}
+  if(k==='lcap'){e.reqs[j].lcap=el.value===''?null:Number(el.value);return;}
+});
+document.querySelector('#editTable').addEventListener('click',function(ev){
+  var el=ev.target,k=el.getAttribute('data-k');if(!k)return;
+  var i=Number(el.getAttribute('data-i')),j=Number(el.getAttribute('data-j')),e=E[i];if(!e)return;
+  if(k==='seg'){e.mode=el.getAttribute('data-v');renderEdit();return;}
+  if(k==='addReq'){e.reqs.push(R('gte',3,80,200));renderEdit();return;}
+  if(k==='delReq'){e.reqs.splice(j,1);renderEdit();return;}
+  if(k==='delTeam'){E.splice(i,1);renderEdit();return;}
+});
+window.openEdit=function(){renderEdit();document.getElementById('editMask').classList.add('open');};
+window.closeEdit=function(){document.getElementById('editMask').classList.remove('open');};
+window.addEditTeam=function(){E.push({team:'AIGC运营部-流量J组',type:'免费分配',price:0,freeOn:false,freeCap:null,weight:0,mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'});renderEdit();};
+window.saveEdit=function(){
+  E.forEach(function(e,i){
+    if(i>=T.length)return;
+    T[i].reqs=e.levelOn?e.reqs.map(function(r){return R(r.op,r.lv,r.lw,r.lcap);}):[];
+    if(e.type==='免费分配'||e.type==='免费') T[i].freeCap=(e.freeOn&&e.freeCap!==null)?e.freeCap:null;
+  });
+  window.closeEdit();render();
+  var el=document.getElementById('toastBox');el.textContent='已保存：等级设置与免费上限已同步到查看态（团队行下方等级要求），统计数值保持截图原值';el.style.display='block';
+  setTimeout(function(){el.style.display='none';},2600);
+};
+window.alloc=function(n){var qe=document.getElementById('quality');var q=qe?Number(qe.value):3,h=curHour();for(var i=0;i<n;i++)allocate(q,h);render();};
+window.resetCounts=function(){T.forEach(function(t){t.reqs.forEach(function(r){r.count=0;});});S={seq:0,total:0,pri:0,reg:0,fb:0,logs:[]};log('<span class="step">// 模拟计数与日志已重置；截图原值与等级要求配置保留。</span>');render();};
+window.resetAll=function(){window.resetCounts();render();};
+render();
+})();
+</script>
+</body>
+</html>

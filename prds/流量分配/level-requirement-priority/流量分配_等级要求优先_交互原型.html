@@ -261,43 +261,49 @@ function teamStatus(t){
 }
 function allocate(q,h){
   log('<span class="step">—— 第 '+(S.seq+1)+' 次 · 质量 '+lv(q)+' · '+h+':00 ——</span>');
+  /* 步骤1：先剔除无效团队（采买耗尽 / 时段外 / 权重0 / 不可承接） */
+  var valid=T.filter(function(t){
+    if(!inTime(t,h)){log('<span class="step"> · 剔除 '+t.name+'：时段外</span>');return false;}
+    if(t.w<=0){log('<span class="step"> · 剔除 '+t.name+'：权重 0</span>');return false;}
+    if(outerCapped(t)){log('<span class="cap"> · 剔除 '+t.name+'：采买耗尽（外层上限触顶）</span>');return false;}
+    return true;
+  });
+  /* 步骤2：校验是否还有免费团队——无免费团队直接转兜底，不再判断质量等级 */
+  var hasFree=valid.some(function(t){return t.type!=='采买';});
+  if(!hasFree){
+    S.fb++;
+    log('<span class="cap">[1] 剔除无效团队后无免费团队 → 该渠道流量转入兜底渠道承接</span>');
+    return;
+  }
+  /* 步骤3：有免费团队，继续质量判断 */
   var slots=[];
-  T.forEach(function(t){t.reqs.forEach(function(r){if(reqMatch(r,q)) slots.push({t:t,r:r});});});
-  log('<span class="step">[1] 质量判断</span> → '+lv(q)+'；命中候选槽：<span class="hit">'+(slots.length?slots.map(function(s){return s.t.name+'/'+condText(s.r);}).join('、'):'无')+'</span>');
+  valid.forEach(function(t){t.reqs.forEach(function(r){if(reqMatch(r,q)) slots.push({t:t,r:r});});});
+  log('<span class="step">[2] 质量判断</span> → '+lv(q)+'；命中候选槽：<span class="hit">'+(slots.length?slots.map(function(s){return s.t.name+'/'+condText(s.r);}).join('、'):'无')+'</span>');
   var chosen=null,slot=null,route='';
   if(slots.length){
     var c=slots.filter(function(s){
-      if(!inTime(s.t,h)){log('<span class="step"> · '+s.t.name+'：时段外，剔除</span>');return false;}
-      if(s.t.w<=0){log('<span class="step"> · '+s.t.name+'：权重 0，剔除</span>');return false;}
       if(reqCapped(s.r)){log('<span class="cap"> · '+s.t.name+' '+condText(s.r)+'：等级上限 '+s.r.lcap+' 触顶，退出</span>');return false;}
-      if(outerCapped(s.t)){log('<span class="cap"> · '+s.t.name+'：外层上限 '+outerCap(s.t)+' 触顶，剔除</span>');return false;}
       return true;
     });
     if(c.length){
       slot=least(c,function(s){return s.r.lw;},function(s){return s.r.count;});
       chosen=slot.t;route='优先通道';
-      log('<span class="step">[2] 优先候选槽</span> → '+c.map(function(s){return s.t.name+'/'+condText(s.r)+':'+s.r.lw;}).join(' / ')+'；按等级权重归一化、最欠量优先');
-      log('<span class="route-p">[3] 选中 '+chosen.name+'（'+condText(slot.r)+'，优先通道）</span>');
-    } else { log('<span class="cap">[2] 命中槽全部触顶/不可承接 → 常规兜底</span>'); }
-  } else { log('<span class="step">[1] 未命中任何等级要求 → 常规通道</span>'); }
+      log('<span class="step">[3] 优先候选槽</span> → '+c.map(function(s){return s.t.name+'/'+condText(s.r)+':'+s.r.lw;}).join(' / ')+'；按等级权重归一化、最欠量优先');
+      log('<span class="route-p">[4] 选中 '+chosen.name+'（'+condText(slot.r)+'，优先通道）</span>');
+    } else { log('<span class="cap">[3] 命中槽全部触顶 → 转常规通道</span>'); }
+  } else { log('<span class="step">[2] 未命中任何等级要求 → 常规通道</span>'); }
   if(!chosen){
-    var c2=T.filter(function(t){return inTime(t,h)&&t.w>0&&!outerCapped(t);});
+    /* 常规通道：候选已确保含免费团队（免费团队无外层上限，不会全触顶），不再判断"全触顶→全采买→兜底" */
+    var c2=valid.filter(function(t){return t.w>0;});
     if(c2.length){
       chosen=least(c2,function(t){return t.w;},function(t){return t.live;});
       route=slots.length?'常规兜底':'常规通道';
-      log('<span class="step">[2] 常规候选</span> → '+c2.map(function(t){return t.name+':'+t.w;}).join(' / '));
-      log('<span class="route-c">[3] 选中 '+chosen.name+'（'+route+'）</span>');
-    } else {
-      var allBuy=T.length>0&&T.every(function(t){return t.type==='采买';});
-      var allCapped=T.length>0&&T.every(function(t){return outerCapped(t);});
-      if(allBuy&&allCapped){
-        S.fb++;
-        log('<span class="cap">[2] 采买推送量触顶为强约束，不可再推送；全部团队为采买且均触顶 → 该渠道流量转兜底渠道承接</span>');
-        return;
-      }
-      log('<span class="cap">[2] 采买推送量触顶，不可再推送；本条不分配（时段/医生/医助不放开）</span>');return;
+      log('<span class="step">[3] 常规候选</span> → '+c2.map(function(t){return t.name+':'+t.w;}).join(' / '));
+      log('<span class="route-c">[4] 选中 '+chosen.name+'（'+route+'）</span>');
     }
   }
+  if(!chosen){ log('<span class="cap">无可用团队，本条不分配（时段/医生/医助不放开）</span>');return; }
+
   chosen.live++;chosen.fans++;S.total++;
   if(slot){slot.r.count++;S.pri++;}
   else if(route==='常规通道'||route==='常规兜底'){S.reg++;}

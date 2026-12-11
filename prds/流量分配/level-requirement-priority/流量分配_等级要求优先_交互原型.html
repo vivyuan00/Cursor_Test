@@ -314,7 +314,7 @@ function render(){
   document.querySelector('#mainTable tbody').innerHTML=T.map(function(t){
     var capText = t.type==='采买'
       ? t.buy+(t.buyNote?'<span class="tiny">'+t.buyNote+'</span>':'')
-      : '<span class="tiny">不设上限</span>';
+      : '<span class="tiny">--</span>';
     var st=teamStatus(t);
     var main='<tr class="team-row">'+
       '<td class="left"><b>'+t.name+'</b> <span class="tag '+(t.type==='采买'?'buy':'free')+'">'+t.type+'</span></td>'+
@@ -378,7 +378,11 @@ function renderEdit(){
     var isBuy=e.type==='采买计划';
     var capCell = isBuy
       ? '<input type="number" step="0.1" data-k="buyRatio" data-i="'+i+'" value="'+e.buyRatio+'" style="width:48px"><span>%</span><span class="tiny">上限 '+e.buyCap+'/推送 '+e.buyPush+'</span>'
-      : '<span class="tiny">不设上限</span>';
+      : '<span class="tiny">--</span>';
+    /* 免费分配无单价设置项，直接显示 0；采买计划保留单价输入框 */
+    var priceCell = isBuy
+      ? '<input type="number" step="0.01" data-k="price" data-i="'+i+'" value="'+e.price+'" style="width:52px">'
+      : '0';
     /* 免费分配只有人工权重（可编辑）；采买计划「系统」权重由系统计算、不可修改，「人工」权重可编辑 */
     var seg='<div class="seg"><button data-k="seg" data-v="系统" data-i="'+i+'" class="'+(e.mode==='系统'?'on':'')+'">系统</button><button data-k="seg" data-v="人工" data-i="'+i+'" class="'+(e.mode==='人工'?'on':'')+'">人工</button></div>';
     var wCell;
@@ -394,7 +398,7 @@ function renderEdit(){
     var main='<tr>'+
       '<td class="left"><select data-k="team" data-i="'+i+'">'+teamOpts(e.team)+'</select></td>'+
       '<td><select data-k="type" data-i="'+i+'"><option'+(e.type==='免费分配'?' selected':'')+'>免费分配</option><option'+(e.type==='采买计划'?' selected':'')+'>采买计划</option></select></td>'+
-      '<td><input type="number" step="0.01" data-k="price" data-i="'+i+'" value="'+e.price+'" style="width:52px"></td>'+
+      '<td>'+priceCell+'</td>'+
       '<td>'+capCell+'</td><td>'+wCell+'</td><td class="newcell">'+lvCell+'</td>'+
       '<td><select data-k="start" data-i="'+i+'">'+hourOpts(e.start)+'</select><select data-k="end" data-i="'+i+'">'+hourOpts(e.end)+'</select></td>'+
       '<td>'+e.ratio+'</td><td><span class="del" data-k="delTeam" data-i="'+i+'">删除</span></td></tr>';

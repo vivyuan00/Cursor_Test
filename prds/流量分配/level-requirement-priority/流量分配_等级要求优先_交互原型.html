@@ -96,6 +96,7 @@
   .sw input{accent-color:var(--blue)}
   .erow{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:5px;padding:5px 6px;background:#fff7ed;border:1px solid #fed7aa;border-radius:5px}
   .erow .lbl2{font-size:10.5px;color:#b45309}
+  .req{color:var(--err);font-weight:700;margin-right:1px}
   .mini-btn{padding:1px 6px;font-size:10.5px;background:#fff;color:var(--err);border:1px solid #fecaca;border-radius:4px;cursor:pointer}
   .addlnk{display:inline-block;margin-top:5px;color:var(--blue);font-size:11px;cursor:pointer}
   .del{color:var(--err);cursor:pointer;font-size:11px}
@@ -187,7 +188,7 @@
         <tbody></tbody>
       </table>
       <div class="addlnk" style="text-align:center;border:1px solid var(--line);border-radius:5px;padding:7px;margin-top:8px;color:var(--sub)" onclick="addEditTeam()">＋ 增加团队</div>
-      <div class="hint">修改采买计划单价和采买上限第二天生效；修改计划类型时，如果计划正在执行也第二天生效。<br>新增：<b>免费分配</b>行勾选「开启免费上限」后再填数量，且免费团队<b>仅有人工权重</b>（无系统权重）；采买计划处于「<b>系统</b>」模式时系统权重由系统计算、<b>不可修改</b>，切到「人工」才可编辑；<b>等级设置</b>开启后在该行下方展开操作区，先选比较符（大于/大于等于/等于/小于/小于等于）再选等级（L4/L3/L2/L1/none），可添加多条，避免主表过宽。</div>
+      <div class="hint">修改采买计划单价和采买上限第二天生效；修改计划类型时，如果计划正在执行也第二天生效。<br>新增：<b>免费分配</b>行勾选「开启免费上限」后再填数量，且免费团队<b>仅有人工权重</b>（无系统权重）；采买计划处于「<b>系统</b>」模式时系统权重由系统计算、<b>不可修改</b>，切到「人工」才可编辑；<b>等级设置</b>开启后在该行下方展开操作区，先选比较符（大于/大于等于/等于/小于/小于等于）再选等级（L4/L3/L2/L1，不含 none），<b>权重与上限均为必填</b>（上限填正整数），可添加多条，避免主表过宽。</div>
       <div class="formrow"><span class="lb"><span class="req">*</span>状态</span><div class="field"><label class="radio"><input type="radio" name="planstate" checked>生效中</label><label class="radio"><input type="radio" name="planstate">关闭</label></div></div>
     </div>
     <div class="modal-f"><button class="btn-g" onclick="closeEdit()">取消</button><button class="btn-p" onclick="saveEdit()">保存修改</button></div>
@@ -199,9 +200,9 @@
 (function(){
 "use strict";
 function R(op,lv,lw,lcap){return {op:op,lv:lv,lw:lw,lcap:lcap,count:0,id:'r'+Math.random().toString(36).slice(2,8)};}
-/* 两步条件：第一步比较符（大于/大于等于/等于/小于/小于等于），第二步等级（L4/L3/L2/L1/none） */
+/* 两步条件：第一步比较符（大于/大于等于/等于/小于/小于等于），第二步等级（L4/L3/L2/L1，不含 none）；权重、上限均为必填 */
 var OPS=[['gt','大于','>'],['gte','大于等于','≥'],['eq','等于','='],['lt','小于','<'],['lte','小于等于','≤']];
-var LVS=[[4,'L4'],[3,'L3'],[2,'L2'],[1,'L1'],[0,'none']];
+var LVS=[[4,'L4'],[3,'L3'],[2,'L2'],[1,'L1']];
 function opOpts(v){return OPS.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('');}
 function lvOpts(v){return LVS.map(function(l){return '<option value="'+l[0]+'"'+(Number(v)===l[0]?' selected':'')+'>'+l[1]+'</option>';}).join('');}
 var T=[
@@ -305,7 +306,7 @@ function allocate(q,h){
   if(outerCapped(chosen)) log('<span class="cap"> · '+chosen.name+' 外层上限触顶，下次退出全部分配</span>');
   S.seq++;
 }
-function capOpts(v){return '<option value=""'+(v===null?' selected':'')+'>不限</option>'+[50,100,200,350].map(function(n){return '<option value="'+n+'"'+(v===n?' selected':'')+'>'+n+'</option>';}).join('');}
+function capOpts(v){var sel=(v===null||v===undefined)?200:v;return [50,100,200,300,350].map(function(n){return '<option value="'+n+'"'+(Number(sel)===n?' selected':'')+'>'+n+'</option>';}).join('');}
 function render(){
   /* 查看态全部只读：一个总表，团队行左配置/右统计对齐；
      等级要求子行仅覆盖「加粉采买量/上限 → 接流状态」5 列（第2~6列），未配置等级要求的团队不显示子行 */
@@ -326,7 +327,7 @@ function render(){
     var reqHtml=t.reqs.map(function(r,i){
       var rs=reqStatus(t,r);
       return '<span class="req-item">要求'+(i+1)+'：<b>'+condText(r)+'</b> · 权重 '+r.lw+
-        ' · 上限 '+(r.lcap===null?'不限':r.lcap)+' · <span class="pill '+rs[1]+'">'+rs[0]+'</span></span>';
+        ' · 上限 '+r.lcap+' · <span class="pill '+rs[1]+'">'+rs[0]+'</span></span>';
     }).join('');
     /* 第1列留白，第2~6列（加粉采买量/上限~接流状态）承载等级要求，第7~10列留白 */
     var sub='<tr class="req-row">'+
@@ -398,8 +399,8 @@ function renderEdit(){
           '<span class="lbl2">要求'+(j+1)+'</span>'+
           '<select data-k="op" data-i="'+i+'" data-j="'+j+'">'+opOpts(r.op)+'</select>'+
           '<select data-k="lv" data-i="'+i+'" data-j="'+j+'">'+lvOpts(r.lv)+'</select>'+
-          '<span class="lbl2">权重</span><input type="number" min="0" data-k="lw" data-i="'+i+'" data-j="'+j+'" value="'+r.lw+'" style="width:48px">'+
-          '<span class="lbl2">上限</span><select data-k="lcap" data-i="'+i+'" data-j="'+j+'">'+capOpts(r.lcap)+'</select>'+
+          '<span class="lbl2"><span class="req">*</span>权重</span><input type="number" min="0" data-k="lw" data-i="'+i+'" data-j="'+j+'" value="'+r.lw+'" style="width:48px">'+
+          '<span class="lbl2"><span class="req">*</span>上限</span><select data-k="lcap" data-i="'+i+'" data-j="'+j+'">'+capOpts(r.lcap)+'</select>'+
           '<button class="mini-btn" data-k="delReq" data-i="'+i+'" data-j="'+j+'">删除</button></div>';
       }).join('')+
       '<div class="addlnk" data-k="addReq" data-i="'+i+'">＋ 添加等级要求</div></td></tr>' : '';

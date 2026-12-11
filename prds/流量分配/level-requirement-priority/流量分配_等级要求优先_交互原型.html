@@ -268,14 +268,13 @@ function allocate(q,h){
     if(outerCapped(t)){log('<span class="cap"> · 剔除 '+t.name+'：采买耗尽（外层上限触顶）</span>');return false;}
     return true;
   });
-  /* 步骤2：校验是否还有免费团队——无免费团队直接转兜底，不再判断质量等级 */
-  var hasFree=valid.some(function(t){return t.type!=='采买';});
-  if(!hasFree){
+  /* 步骤2：校验是否还有团队——完全无团队直接转兜底，不再判断质量等级 */
+  if(!valid.length){
     S.fb++;
-    log('<span class="cap">[1] 剔除无效团队后无免费团队 → 该渠道流量转入兜底渠道承接</span>');
+    log('<span class="cap">[1] 剔除无效团队后无任何团队 → 该渠道流量转入兜底渠道承接</span>');
     return;
   }
-  /* 步骤3：有免费团队，继续质量判断 */
+  /* 步骤3：还有团队，继续质量判断 */
   var slots=[];
   valid.forEach(function(t){t.reqs.forEach(function(r){if(reqMatch(r,q)) slots.push({t:t,r:r});});});
   log('<span class="step">[2] 质量判断</span> → '+lv(q)+'；命中候选槽：<span class="hit">'+(slots.length?slots.map(function(s){return s.t.name+'/'+condText(s.r);}).join('、'):'无')+'</span>');
@@ -293,7 +292,7 @@ function allocate(q,h){
     } else { log('<span class="cap">[3] 命中槽全部触顶 → 转常规通道</span>'); }
   } else { log('<span class="step">[2] 未命中任何等级要求 → 常规通道</span>'); }
   if(!chosen){
-    /* 常规通道：候选已确保含免费团队（免费团队无外层上限，不会全触顶），不再判断"全触顶→全采买→兜底" */
+    /* 常规通道：候选已确保有可用团队（无效团队已在入口剔除），不再判断"全触顶→兜底" */
     var c2=valid.filter(function(t){return t.w>0;});
     if(c2.length){
       chosen=least(c2,function(t){return t.w;},function(t){return t.live;});

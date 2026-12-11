@@ -188,7 +188,7 @@
         <tbody></tbody>
       </table>
       <div class="addlnk" style="text-align:center;border:1px solid var(--line);border-radius:5px;padding:7px;margin-top:8px;color:var(--sub)" onclick="addEditTeam()">＋ 增加团队</div>
-      <div class="hint">修改采买计划单价和采买上限第二天生效；修改计划类型时，如果计划正在执行也第二天生效。<br>新增：<b>免费分配</b>行不设上限，且免费团队<b>仅有人工权重</b>（无系统权重）；采买推送量触顶为<b>强约束</b>，触顶后不可再推送；同一团队多条等级上限累计不得超过「预计加粉数 × 该团队权重归一化占比」，输入时校验；采买计划处于「<b>系统</b>」模式时系统权重由系统计算、<b>不可修改</b>，切到「人工」才可编辑；<b>等级设置</b>开启后在该行下方展开操作区，先选比较符（大于/大于等于/等于/小于/小于等于）再选等级（L4/L3/L2/L1，不含 none），<b>权重与上限均为必填</b>（上限填正整数），可添加多条，避免主表过宽。</div>
+      <div class="hint">修改采买计划单价和采买上限第二天生效；修改计划类型时，如果计划正在执行也第二天生效。<br>新增：<b>免费分配</b>行不设上限，且免费团队<b>仅有人工权重</b>（无系统权重）；采买推送量触顶为<b>强约束</b>，触顶后不可再推送；同一团队多条等级上限累计不得超过「预计加粉数 × 该团队当前设置的占比」（采买计划还不得超过其推送数量），输入时校验；采买计划处于「<b>系统</b>」模式时系统权重由系统计算、<b>不可修改</b>，切到「人工」才可编辑；<b>等级设置</b>开启后在该行下方展开操作区，先选比较符（大于/大于等于/等于/小于/小于等于）再选等级（L4/L3/L2/L1，不含 none），<b>权重与上限均为必填</b>（上限填正整数），可添加多条，避免主表过宽。</div>
       <div class="formrow"><span class="lb"><span class="req">*</span>状态</span><div class="field"><label class="radio"><input type="radio" name="planstate" checked>生效中</label><label class="radio"><input type="radio" name="planstate">关闭</label></div></div>
     </div>
     <div class="modal-f"><button class="btn-g" onclick="closeEdit()">取消</button><button class="btn-p" onclick="saveEdit()">保存修改</button></div>
@@ -313,7 +313,7 @@ function allocate(q,h){
   if(outerCapped(chosen)) log('<span class="cap"> · '+chosen.name+' 外层上限触顶，下次退出全部分配</span>');
   S.seq++;
 }
-function capOpts(v){var sel=(v===null||v===undefined)?200:v;return [50,100,200,300,350].map(function(n){return '<option value="'+n+'"'+(Number(sel)===n?' selected':'')+'>'+n+'</option>';}).join('');}
+function capOpts(v){var sel=(v===null||v===undefined)?130:v;return [30,50,80,100,130,200,300,350].map(function(n){return '<option value="'+n+'"'+(Number(sel)===n?' selected':'')+'>'+n+'</option>';}).join('');}
 function render(){
   /* 查看态全部只读：一个总表，团队行左配置/右统计对齐；
      等级要求子行仅覆盖「加粉采买量/上限 → 接流状态」5 列（第2~6列），未配置等级要求的团队不显示子行 */
@@ -360,10 +360,10 @@ function render(){
    截图数值：类型 免费分配×8 + 采买计划×1；单价 0 / 50.00；采买行 47.1%、上限353/推送350、系统权重256.30；
    权重 100/0/系统256.30/100/0/0/120/0/0；时段 00:00-24:00（采买行 05:00-23:00）；实时占比 17.35/0/44.47/17.35/0/0/20.82/0/0%。 */
 var E=[
- {team:'AIGC运营部-流量A组',type:'免费分配',price:0,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',3,80,200)],start:'00:00',end:'24:00',ratio:'17.35%'},
- {team:'AIGC运营部-流量B组',type:'免费分配',price:0,weight:0,  mode:'人工',sys:null,levelOn:true, reqs:[R('eq',3,20,100)],start:'00:00',end:'24:00',ratio:'0%'},
+ {team:'AIGC运营部-流量A组',type:'免费分配',price:0,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',3,80,130)],start:'00:00',end:'24:00',ratio:'17.35%'},
+ {team:'AIGC运营部-流量B组',type:'免费分配',price:0,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
  {team:'AIGC运营部-流量C组',type:'采买计划',price:50,buyRatio:47.1,buyCap:353,buyPush:350,weight:256.3,mode:'系统',sys:256.3,levelOn:false,reqs:[],start:'05:00',end:'23:00',ratio:'44.47%'},
- {team:'AIGC运营部-流量D组',type:'免费分配',price:0,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',2,60,300),R('eq',1,40,50)],start:'00:00',end:'24:00',ratio:'17.35%'},
+ {team:'AIGC运营部-流量D组',type:'免费分配',price:0,weight:100,mode:'人工',sys:null,levelOn:true, reqs:[R('gte',2,60,100),R('eq',1,40,30)],start:'00:00',end:'24:00',ratio:'17.35%'},
  {team:'AIGC运营部-流量E组',type:'免费分配',price:0,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
  {team:'AIGC运营部-流量F组',type:'免费分配',price:0,weight:0,  mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'0%'},
  {team:'AIGC运营部-流量G组',type:'免费分配',price:0,weight:120,mode:'人工',sys:null,levelOn:false,reqs:[],start:'00:00',end:'24:00',ratio:'20.82%'},
@@ -372,13 +372,17 @@ var E=[
 ];
 function teamOpts(v){var s='';for(var i=0;i<9;i++){var n='AIGC运营部-流量'+'ABCDEFGHI'.charAt(i)+'组';s+='<option value="'+n+'"'+(v===n?' selected':'')+'>'+n+'</option>';}return s;}
 function hourOpts(v){var s='';for(var i=0;i<=24;i++){var x=(i<10?'0':'')+i+':00';s+='<option'+(v===x?' selected':'')+'>'+x+'</option>';}return s;}
-/* 多条等级上限累计校验：Σ cap_level ≤ 预计加粉数 × 团队权重归一化占比 */
+/* 多条等级上限累计校验：Σ cap_level ≤ 预计加粉数 × 当前设置的占比；采买团队还不可大于采买推送数量 */
 function expectFans(){var el=document.getElementById('expectFans');return el?(Number(el.value)||0):750;}
 function teamW(e){return (e.type==='采买计划'&&e.mode==='系统'&&e.sys!==null)?(Number(e.sys)||0):(Number(e.weight)||0);}
 function sumW(){return E.reduce(function(s,x){return s+teamW(x);},0);}
-function capBudget(e){var sw=sumW();return sw>0?Math.floor(expectFans()*teamW(e)/sw):0;}
+function capBudget(e){
+  var sw=sumW(),byRatio=sw>0?Math.floor(expectFans()*teamW(e)/sw):0;
+  if(e.type==='采买计划'&&e.buyPush) byRatio=Math.min(byRatio,Number(e.buyPush)||0); /* 采买推送数量为另一道硬上限 */
+  return byRatio;
+}
 function capSum(e){return e.reqs.reduce(function(s,r){return s+(Number(r.lcap)||0);},0);}
-function capCheckHtml(e){var b=capBudget(e),u=capSum(e),ok=u<=b;return '<span style="margin-left:14px;font-weight:600;color:'+(ok?'#0e9f6e':'#dc2626')+'">多条上限累计 '+u+' / 预算 '+b+'（预计加粉 '+expectFans()+' × 权重归一化占比）'+(ok?' ✓':' ✗ 超出，请调小')+'</span>';}
+function capCheckHtml(e){var b=capBudget(e),u=capSum(e),ok=u<=b;return '<span style="margin-left:14px;font-weight:600;color:'+(ok?'#0e9f6e':'#dc2626')+'">上限累计 '+u+(ok?' ✓':' ✗ 超出，请调小')+'</span>';}
 function renderEdit(){
   document.querySelector('#editTable tbody').innerHTML=E.map(function(e,i){
     var isBuy=e.type==='采买计划';
@@ -410,7 +414,7 @@ function renderEdit(){
       '<td>'+e.ratio+'</td><td><span class="del" data-k="delTeam" data-i="'+i+'">删除</span></td></tr>';
     /* 等级设置开启后在模块下方整行展开操作区，避免把主表撑宽 */
     var sub=e.levelOn ? '<tr class="reqedit-row"><td colspan="9" class="left">'+
-      '<div class="reqedit-title">等级设置 · '+e.team+'　<span>两步选择：先选比较符，再选等级；可创建多条</span>'+capCheckHtml(e)+'</div>'+
+      '<div class="reqedit-title">等级设置 · '+e.team+'　'+capCheckHtml(e)+'</div>'+
       e.reqs.map(function(r,j){
         return '<div class="erow">'+
           '<span class="lbl2">要求'+(j+1)+'</span>'+
@@ -455,7 +459,7 @@ window.saveEdit=function(){
   var over=[];
   E.forEach(function(e){if(e.levelOn&&e.reqs.length&&capSum(e)>capBudget(e))over.push(e.team+'（'+capSum(e)+'>'+capBudget(e)+'）');});
   if(over.length){
-    var te=document.getElementById('toastBox');te.textContent='保存失败：多条等级上限累计超出「预计加粉数 × 权重归一化占比」→ '+over.join('、');te.style.display='block';
+    var te=document.getElementById('toastBox');te.textContent='保存失败：多条等级上限累计超出「预计加粉数 × 当前设置的占比 / 采买推送数量」→ '+over.join('、');te.style.display='block';
     setTimeout(function(){te.style.display='none';},4000);return;
   }
   E.forEach(function(e,i){

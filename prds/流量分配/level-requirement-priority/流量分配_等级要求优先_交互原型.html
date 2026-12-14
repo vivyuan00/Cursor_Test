@@ -60,6 +60,7 @@
   .log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.8;max-height:300px;overflow:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   .step{color:#9ca3af}.hit{color:var(--blue)}.cap{color:var(--err)}.wb{color:#0891b2}
   .route-p{color:#7c3aed;font-weight:600}.route-c{color:var(--ok);font-weight:600}
+  .tiny .cp{color:#7c3aed;font-weight:600}.tiny .cr{color:var(--ok);font-weight:600}
   .kpi{display:flex;gap:8px;flex-wrap:wrap}
   .kpi div{background:#f7f9fc;border:1px solid var(--line);border-radius:6px;padding:7px 11px;min-width:96px}
   .kpi b{display:block;font-size:16px;color:var(--blue)}
@@ -145,7 +146,7 @@
         <div class="acts"><button class="btn-g" onclick="openEdit()">编辑计划</button></div>
       </div>
       <div style="padding:8px 14px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:12px;color:#4b5563">
-        <b>团队流量权重配置</b>　只读展示：左右按流量组对齐；等级要求在团队行下方呈现（不改动上表结构）；配置修改请点「编辑计划」
+        <b>团队流量权重配置</b>　只读展示：左右按流量组对齐；等级要求在团队行下方呈现（不改动上表结构）；实时统计 / 累计统计均分别展示优先通道与常规通道分配数（相加等于总数），实时拆分可点表头「重置」清零、累计拆分按日清零；配置修改请点「编辑计划」
       </div>
       <div style="overflow:auto;max-height:640px">
       <table id="mainTable">
@@ -206,18 +207,20 @@ var LVS=[[4,'L4'],[3,'L3'],[2,'L2'],[1,'L1']];
 function opOpts(v){return OPS.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('');}
 function lvOpts(v){return LVS.map(function(l){return '<option value="'+l[0]+'"'+(Number(v)===l[0]?' selected':'')+'>'+l[1]+'</option>';}).join('');}
 var T=[
- {id:'H',name:'流量H组',type:'采买',buy:350,buyNote:'计划流量占比46.67%',price:50,w:242,time:'05:00-22:30',start:5,end:22.5,ratio:'54.63%',live:14,liveRatio:'51.85%',expo:6832,expoRatio:'38.29%',fans:266,
+ {id:'H',name:'流量H组',type:'采买',buy:350,buyNote:'计划流量占比46.67%',price:50,w:242,time:'05:00-22:30',start:5,end:22.5,ratio:'54.63%',live:14,liveRatio:'51.85%',expo:6832,expoRatio:'38.29%',fans:266,livePri:9,liveReg:5,expoPri:4100,expoReg:2732,
   reqs:[R('gte',3,80,200)]},
- {id:'B',name:'流量B组',type:'免费',buy:null,buyNote:'',price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:4,liveRatio:'14.81%',expo:3303,expoRatio:'18.51%',fans:103,
+ {id:'B',name:'流量B组',type:'免费',buy:null,buyNote:'',price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:4,liveRatio:'14.81%',expo:3303,expoRatio:'18.51%',fans:103,livePri:3,liveReg:1,expoPri:2000,expoReg:1303,
   reqs:[R('eq',3,20,100)]},
- {id:'E',name:'流量E组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
- {id:'F',name:'流量F组',type:'免费',buy:null,buyNote:'',price:0,w:80,time:'全天',start:0,end:24,ratio:'18.06%',live:6,liveRatio:'22.22%',expo:3368,expoRatio:'18.88%',fans:128,reqs:[R('gte',2,60,300),R('eq',1,40,50)]},
- {id:'K',name:'流量K组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
- {id:'X',name:'流量X组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
- {id:'G',name:'流量G组',type:'免费',buy:null,buyNote:'',price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:3,liveRatio:'11.11%',expo:2920,expoRatio:'16.37%',fans:108,reqs:[]},
- {id:'W',name:'流量W组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,reqs:[]},
- {id:'S',name:'流量S组',type:'免费',buy:null,buyNote:'',price:0,w:1,time:'全天',start:0,end:24,ratio:'0.23%',live:0,liveRatio:'0%',expo:392,expoRatio:'2.2%',fans:17,reqs:[]}
+ {id:'E',name:'流量E组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,livePri:0,liveReg:0,expoPri:0,expoReg:0,reqs:[]},
+ {id:'F',name:'流量F组',type:'免费',buy:null,buyNote:'',price:0,w:80,time:'全天',start:0,end:24,ratio:'18.06%',live:6,liveRatio:'22.22%',expo:3368,expoRatio:'18.88%',fans:128,livePri:4,liveReg:2,expoPri:2100,expoReg:1268,reqs:[R('gte',2,60,300),R('eq',1,40,50)]},
+ {id:'K',name:'流量K组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,livePri:0,liveReg:0,expoPri:0,expoReg:0,reqs:[]},
+ {id:'X',name:'流量X组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,livePri:0,liveReg:0,expoPri:0,expoReg:0,reqs:[]},
+ {id:'G',name:'流量G组',type:'免费',buy:null,buyNote:'',price:0,w:60,time:'全天',start:0,end:24,ratio:'13.54%',live:3,liveRatio:'11.11%',expo:2920,expoRatio:'16.37%',fans:108,livePri:0,liveReg:3,expoPri:0,expoReg:2920,reqs:[]},
+ {id:'W',name:'流量W组',type:'免费',buy:null,buyNote:'',price:0,w:0,time:'全天',start:0,end:24,ratio:'0%',live:0,liveRatio:'0%',expo:0,expoRatio:'0%',fans:0,livePri:0,liveReg:0,expoPri:0,expoReg:0,reqs:[]},
+ {id:'S',name:'流量S组',type:'免费',buy:null,buyNote:'',price:0,w:1,time:'全天',start:0,end:24,ratio:'0.23%',live:0,liveRatio:'0%',expo:392,expoRatio:'2.2%',fans:17,livePri:0,liveReg:0,expoPri:0,expoReg:392,reqs:[]}
 ];
+/* 截图原值快照：实时统计拆分随「重置」回到原值，累计统计拆分按日自然清零（重置不清） */
+T.forEach(function(t){t._live0=t.live;t._livePri0=t.livePri;t._liveReg0=t.liveReg;});
 var S={seq:0,total:0,pri:0,reg:0,fb:0,logs:[]};
 function lv(q){return q===0?'none':'L'+q;}
 function condText(r){
@@ -304,9 +307,10 @@ function allocate(q,h){
   if(!chosen){ log('<span class="cap">无可用团队，本条不分配（时段/医生/医助不放开）</span>');return; }
 
   chosen.live++;chosen.fans++;S.total++;
-  if(slot){slot.r.count++;S.pri++;}
-  else if(route==='常规通道'||route==='常规兜底'){S.reg++;}
-  log('<span class="wb">[4] 回写外层团队：'+chosen.name+' 实时统计/累计加粉 +1 → 实时 '+chosen.live+'，累计加粉 '+chosen.fans+
+  /* 统计拆分：优先通道 / 常规通道分配数分别 +1，两者之和恒等于对应统计总数 */
+  if(slot){slot.r.count++;S.pri++;chosen.livePri++;}
+  else if(route==='常规通道'||route==='常规兜底'){S.reg++;chosen.liveReg++;}
+  log('<span class="wb">[4] 回写外层团队：'+chosen.name+' 实时统计/累计加粉 +1 → 实时 '+chosen.live+'（优先 '+chosen.livePri+' / 常规 '+chosen.liveReg+'），累计加粉 '+chosen.fans+
       (slot?'；该条等级已分 '+slot.r.count+'/'+slot.r.lcap:'')+'</span>');
   if(slot&&reqCapped(slot.r)) log('<span class="cap"> · '+chosen.name+' '+condText(slot.r)+' 等级上限触顶，下次退出该槽</span>');
   if(outerCapped(chosen)) log('<span class="cap"> · '+chosen.name+' 外层上限触顶，下次退出全部分配</span>');
@@ -326,8 +330,8 @@ function render(){
       '<td>'+capText+'</td><td>'+t.price+'</td><td>'+t.w+'</td><td>'+t.time+'</td>'+
       '<td><span class="pill '+st[1]+'">'+st[0]+'</span></td>'+
       '<td>'+t.ratio+'</td>'+
-      '<td>分配 '+t.live+'<span class="tiny">占比 '+t.liveRatio+'</span></td>'+
-      '<td>曝光 '+t.expo+'<span class="tiny">占比 '+t.expoRatio+'</span></td>'+
+      '<td>分配 '+t.live+'<span class="tiny">优先 <b class="cp">'+t.livePri+'</b> · 常规 <b class="cr">'+t.liveReg+'</b> ｜ 占比 '+t.liveRatio+'</span></td>'+
+      '<td>曝光 '+t.expo+'<span class="tiny">优先 <b class="cp">'+t.expoPri+'</b> · 常规 <b class="cr">'+t.expoReg+'</b> ｜ 占比 '+t.expoRatio+'</span></td>'+
       '<td>'+t.fans+'</td></tr>';
     if(!t.reqs.length) return main;   // 未配置等级要求：不展示子行
     var reqHtml=t.reqs.map(function(r,i){
@@ -470,7 +474,7 @@ window.saveEdit=function(){
   setTimeout(function(){el.style.display='none';},2600);
 };
 window.alloc=function(n){var qe=document.getElementById('quality');var q=qe?Number(qe.value):3,h=curHour();for(var i=0;i<n;i++)allocate(q,h);render();};
-window.resetCounts=function(){T.forEach(function(t){t.reqs.forEach(function(r){r.count=0;});});S={seq:0,total:0,pri:0,reg:0,fb:0,logs:[]};log('<span class="step">// 模拟计数与日志已重置；截图原值与等级要求配置保留。</span>');render();};
+window.resetCounts=function(){T.forEach(function(t){t.reqs.forEach(function(r){r.count=0;});t.live=t._live0;t.livePri=t._livePri0;t.liveReg=t._liveReg0;});S={seq:0,total:0,pri:0,reg:0,fb:0,logs:[]};log('<span class="step">// 实时统计及其优先/常规拆分已重置回截图原值；累计统计拆分按日自然清零、不受重置影响；等级要求配置保留。</span>');render();};
 window.resetAll=function(){window.resetCounts();render();};
 render();
 })();

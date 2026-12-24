@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私域承接与长期健康管理 · 体验地图 / 商业模式</title>
+<style>
+:root{
+  --ink:#23282A; --ink2:#5C6468; --ink3:#8A918F;
+  --bg:#FAF8F4; --card:#FFFFFF;
+  --line:#E4E0D6; --line2:#EFEBE2;
+  --brand:#2F4A3F; --brand-soft:#EDF2EE; --brand-line:#C9D8CE;
+  --warm:#A5643C; --warm-soft:#F8EFE8;
+  --alert:#B4472F; --alert-soft:#FBEDE9;
+  --good:#3E7A5E; --good-soft:#EDF4EF;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+/* ============ 顶部导航 ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,244,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:28px;height:54px}
+.topbar .logo{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--brand);letter-spacing:.5px;white-space:nowrap}
+.topbar nav{display:flex;gap:22px;overflow-x:auto}
+.topbar a{color:var(--ink2);text-decoration:none;font-size:13px;white-space:nowrap;transition:.2s}
+.topbar a:hover{color:var(--brand)}
+
+/* ============ 头图 ============ */
+.hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:2.5px;color:var(--warm);text-transform:uppercase;margin-bottom:18px}
+h1{font-family:var(--serif);font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.5px;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{font-size:16.5px;line-height:1.9;color:var(--ink2);max-width:780px}
+.hero-meta{display:flex;gap:36px;margin-top:38px;flex-wrap:wrap}
+.hero-meta div{font-size:12.5px;color:var(--ink3)}
+.hero-meta strong{display:block;font-size:22px;font-weight:600;color:var(--brand);font-family:var(--serif);margin-bottom:2px;letter-spacing:-.3px}
+
+/* ============ 通用区块 ============ */
+section{padding:64px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;padding-bottom:16px;border-bottom:2px solid var(--brand)}
+.sec-num{font-family:var(--serif);font-size:13px;color:var(--warm);letter-spacing:1px;font-weight:600}
+h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.3px}
+.sec-sub{color:var(--ink2);font-size:14.5px;max-width:760px;margin-bottom:36px}
+h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:44px 0 16px;letter-spacing:-.2px}
+h4{font-size:14.5px;font-weight:600;margin:24px 0 10px}
+p{margin-bottom:14px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ============ 执行摘要 ============ */
+.summary{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:36px 40px;margin-top:8px}
+.summary .item{display:grid;grid-template-columns:34px 1fr;gap:18px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.summary .item:last-child{border-bottom:none;padding-bottom:4px}
+.summary .item:first-child{padding-top:4px}
+.summary .idx{font-family:var(--serif);font-size:26px;color:var(--brand-line);font-weight:600;line-height:1.2}
+.summary h4{margin:0 0 6px;font-size:16px;color:var(--brand)}
+.summary p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.85}
+.summary b{color:var(--alert);font-weight:600}
+
+/* ============ 情绪曲线 ============ */
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:28px 24px 16px;margin:28px 0 20px}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-cap{font-size:13px;color:var(--ink2);line-height:1.8;padding:14px 8px 4px;border-top:1px dashed var(--line);margin-top:8px}
+.chart-cap b{color:var(--alert)}
+
+/* ============ 阶段卡片 ============ */
+.stage{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  margin-bottom:20px;overflow:hidden;position:relative;
+}
+.stage::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+}
+.stage.s-high::before{background:var(--good)}
+.stage.s-low::before{background:var(--alert)}
+.stage.s-mid::before{background:var(--ink3)}
+.stage-head{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 28px;border-bottom:1px solid var(--line2);
+  background:linear-gradient(180deg,#FCFBF8,#fff);
+}
+.stage-idx{
+  font-family:var(--serif);font-size:12px;font-weight:600;color:#fff;
+  background:var(--brand);width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.stage.s-low .stage-idx{background:var(--alert)}
+.stage.s-high .stage-idx{background:var(--good)}
+.stage-title{font-family:var(--serif);font-size:19px;font-weight:600;flex:1}
+.stage-tag{
+  font-size:11.5px;padding:3px 10px;border-radius:2px;white-space:nowrap;
+  background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-line);
+}
+.stage.s-low .stage-tag{background:var(--alert-soft);color:var(--alert);border-color:#EDCFC6}
+.stage.s-high .stage-tag{background:var(--good-soft);color:var(--good);border-color:#C8DCD0}
+.stage-body{padding:24px 28px 26px}
+.mono-row{
+  display:grid;grid-template-columns:88px 1fr;gap:16px;
+  padding:11px 0;border-bottom:1px dotted var(--line);
+}
+.mono-row:last-of-type{border-bottom:none}
+.mono-row .k{font-size:12.5px;color:var(--ink3);letter-spacing:1px}
+.mono-row .v{font-size:14px;color:var(--ink);line-height:1.75}
+.quote{
+  margin:18px 0 6px;padding:16px 22px;
+  background:var(--warm-soft);border-left:2px solid var(--warm);
+  font-size:14px;color:#7A4626;font-style:normal;line-height:1.8;
+}
+.quote::before{content:"用户心里的声音　";font-size:11px;letter-spacing:1.5px;color:#B98A6C;display:block;margin-bottom:4px}
+.pain-list,.opp-list{list-style:none;margin:0}
+.pain-list li,.opp-list li{position:relative;padding-left:18px;margin-bottom:7px;font-size:14px;line-height:1.75}
+.pain-list li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;background:var(--alert);border-radius:50%}
+.opp-list li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;background:var(--good);border-radius:50%}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+.two-col .col-t{font-size:12px;letter-spacing:1.5px;margin-bottom:10px;font-weight:600}
+.col-t.pain{color:var(--alert)}
+.col-t.opp{color:var(--good)}
+/* ============ 痛点数据验证标注 ============ */
+.pv{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.4px;padding:0 7px;border-radius:2px;margin-left:7px;vertical-align:1.5px;white-space:nowrap;line-height:1.7}
+.pv.ok{background:var(--good-soft);color:var(--good);border:1px solid #C8DCD0}
+.pv.part{background:var(--warm-soft);color:#8A4A28;border:1px solid #E8D3C4}
+.pv.ops{background:#EFEDE8;color:#5E5A52;border:1px solid #D8D3C8}
+.pdata{display:block;margin-top:5px;padding:6px 10px;font-size:12px;line-height:1.65;color:var(--ink2);background:#F7F6F2;border-left:2px solid var(--good);border-radius:0 2px 2px 0}
+.pdata.part{border-left-color:var(--warm)}
+.pdata b{color:var(--good);font-weight:600;margin-right:4px}
+.pdata.part b{color:#8A4A28}
+.vlegend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);background:var(--card);border:1px dashed var(--line);border-radius:4px;padding:10px 14px;margin:0 0 20px;line-height:1.75}
+.vlegend .pv{margin-left:0}
+.vlegend b.ok{color:var(--good)}
+.vlegend b.part{color:#8A4A28}
+.gap-box{
+  margin-top:18px;padding:14px 18px;background:#F7F6F2;border:1px solid var(--line2);
+  font-size:13.5px;color:var(--ink2);border-radius:3px;
+}
+.gap-box strong{color:var(--brand);font-weight:600}
+
+/* ============ 洞察块 ============ */
+.insight{
+  background:var(--brand);color:#EAEFEA;padding:32px 36px;border-radius:4px;margin:28px 0;
+}
+.insight .lab{font-size:11.5px;letter-spacing:2px;color:#9DB3A5;margin-bottom:10px}
+.insight p{font-family:var(--serif);font-size:19px;line-height:1.75;color:#F5F8F5;margin:0}
+.insight p span{color:#E8C9A8}
+
+/* ============ 表格 ============ */
+.tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{
+  background:#F4F2EC;text-align:left;padding:12px 14px;font-weight:600;
+  font-size:12.5px;color:var(--brand);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.7}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FCFBF8}
+td .hi{color:var(--alert);font-weight:600}
+td .ok{color:var(--good);font-weight:600}
+
+/* ============ 页脚 ============ */
+footer{border-top:1px solid var(--line);padding:40px 0 60px;margin-top:40px}
+footer p{font-size:12.5px;color:var(--ink3);line-height:1.9}
+
+/* ============ 商业模式画布 ============ */
+.canvas{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.18fr 1fr 1fr;
+  grid-template-areas:
+    "kp ka vp cr cs"
+    "kp kr vp ch cs"
+    "cost cost cost rev rev";
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  margin:26px 0 12px;
+}
+.cv{background:var(--card);padding:18px 16px;min-height:110px}
+.cv.kp{grid-area:kp}.cv.ka{grid-area:ka}.cv.kr{grid-area:kr}
+.cv.vp{grid-area:vp;background:#FBFCFA;display:flex;flex-direction:column}
+.cv.cr{grid-area:cr}.cv.ch{grid-area:ch}
+.cv.cs{grid-area:cs}.cv.cost{grid-area:cost;background:#F7F6F2}.cv.rev{grid-area:rev;background:#F7F6F2}
+.cv h5{
+  font-size:11.5px;letter-spacing:1.2px;color:var(--brand);
+  margin-bottom:10px;font-weight:600;padding-bottom:6px;border-bottom:1px dotted var(--line);
+}
+.cv.vp h5{color:var(--warm);border-bottom-color:#E8D3C4}
+.cv ul{list-style:none}
+.cv li{font-size:12.5px;line-height:1.7;color:var(--ink2);margin-bottom:6px;padding-left:11px;position:relative}
+.cv li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:var(--ink3);border-radius:50%}
+.cv li b{color:var(--ink);font-weight:600}
+.cv li.tag-new{color:#8A4A28}
+.cv li.tag-new::before{background:var(--warm);width:4px;height:4px}
+.cv .note{font-size:11.5px;color:var(--ink3);margin-top:auto;padding-top:10px;line-height:1.6;font-style:italic}
+.canvas-legend{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.canvas-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warm);margin-right:5px;vertical-align:middle}
+
+/* ============ 价值主张三层 ============ */
+.vp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.vp-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px 22px}
+.vp-card .layer{font-size:11px;letter-spacing:2px;color:var(--warm);margin-bottom:8px}
+.vp-card h4{margin:0 0 4px;font-family:var(--serif);font-size:18px;color:var(--brand)}
+.vp-card .who{font-size:12px;color:var(--ink3);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.vp-card ol{list-style:none;counter-reset:v}
+.vp-card ol li{
+  counter-increment:v;font-size:13px;line-height:1.75;color:var(--ink2);
+  padding-left:22px;position:relative;margin-bottom:12px;
+}
+.vp-card ol li::before{
+  content:counter(v);position:absolute;left:0;top:1px;
+  font-size:10px;color:#fff;background:var(--brand);width:15px;height:15px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:600;
+}
+.vp-card ol li b{color:var(--ink);display:block;font-weight:600;margin-bottom:1px}
+.vp-card ol li span{color:var(--ink3);font-size:12px}
+
+/* ============ 定位分阶段 ============ */
+.pos-stages{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin:26px 0 8px}
+.pos-stages .ps{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 24px}
+.pos-stages .ps.now{border-top:3px solid var(--brand)}
+.pos-stages .ps.far{border-top:3px solid var(--warm);background:#FDFBF7}
+.pos-stages .ps-tag{font-size:11px;letter-spacing:1.6px;font-weight:600;margin-bottom:6px}
+.pos-stages .ps.now .ps-tag{color:var(--brand)}
+.pos-stages .ps.far .ps-tag{color:var(--warm)}
+.pos-stages .ps-h{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line2);text-wrap:balance}
+.pos-stages .ps ul{list-style:none}
+.pos-stages .ps li{font-size:13.5px;line-height:1.75;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:8px}
+.pos-stages .ps li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--brand-line)}
+.pos-stages .ps li b{color:var(--ink)}
+.pos-stages .ps .pos-line{grid-template-columns:60px 1fr;gap:10px;margin-bottom:9px;font-size:13.5px;line-height:1.75}
+.pos-stages .ps .pos-line .pk{padding-top:2px}
+.pos-stages .ps .pos-line.hi .pv{font-size:15px;font-weight:600;color:var(--brand)}
+
+/* ============ 定位陈述 ============ */
+.pos-box{
+  border:1px solid var(--brand-line);background:var(--brand-soft);
+  border-radius:4px;padding:32px 36px;margin:26px 0;
+}
+.pos-box .lab{font-size:11px;letter-spacing:2px;color:var(--brand);opacity:.7;margin-bottom:14px}
+.pos-line{display:grid;grid-template-columns:76px 1fr;gap:14px;margin-bottom:11px;font-size:14px;line-height:1.8}
+.pos-line .pk{font-size:11.5px;color:var(--brand);opacity:.65;letter-spacing:1px;padding-top:3px}
+.pos-line .pv{color:var(--ink);white-space:normal}
+.pos-line.hi .pv{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--brand)}
+
+/* ============ 是什么 / 不是什么 ============ */
+.is-not{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.is-not > div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 24px}
+.is-not .h{font-size:12px;letter-spacing:1.5px;margin-bottom:14px;font-weight:600}
+.is-not .y .h{color:var(--good)}
+.is-not .n .h{color:var(--alert)}
+.is-not ul{list-style:none}
+.is-not li{font-size:13.5px;line-height:1.7;color:var(--ink2);padding-left:20px;position:relative;margin-bottom:10px}
+.is-not .y li::before{content:"是";position:absolute;left:0;top:0;font-size:10px;color:var(--good);font-weight:700}
+.is-not .n li::before{content:"不";position:absolute;left:0;top:0;font-size:10px;color:var(--alert);font-weight:700}
+.is-not li b{color:var(--ink);font-weight:600}
+
+/* ============ 三层架构图 ============ */
+.stack{margin:26px 0}
+.stack-row{
+  display:grid;grid-template-columns:132px 1fr;gap:0;
+  border:1px solid var(--line);border-bottom:none;background:var(--card);
+}
+.stack-row:first-child{border-radius:4px 4px 0 0}
+.stack-row:last-child{border-bottom:1px solid var(--line);border-radius:0 0 4px 4px}
+.stack-row .sl{
+  padding:18px 14px;font-family:var(--serif);font-size:14.5px;font-weight:600;
+  color:var(--brand);border-right:1px solid var(--line);background:#FAF9F6;
+  display:flex;align-items:center;line-height:1.5;
+}
+.stack-row .sr{padding:16px 22px;font-size:13.5px;color:var(--ink2);line-height:1.75}
+.stack-row .sr b{color:var(--ink);display:block;margin-bottom:2px;font-weight:600}
+.stack-row.l0{background:#F4F7F4}
+.stack-row.l0 .sl{background:#E9F0EA}
+
+/* ============ 飞轮 ============ */
+.flywheel{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card);margin:24px 0;
+}
+.fw{position:relative;padding:22px 18px 20px;border-right:1px solid var(--line2)}
+.fw:last-child{border-right:none}
+.fw .n{font-family:var(--serif);font-size:11px;color:var(--warm);letter-spacing:1px;margin-bottom:6px}
+.fw .t{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.55;margin-bottom:6px}
+.fw .d{font-size:12px;color:var(--ink3);line-height:1.65}
+.fw::after{
+  content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  transform:translateY(-50%) rotate(45deg);background:var(--card);z-index:2;
+}
+.fw:last-child::after{display:none}
+.flywheel.five{grid-template-columns:repeat(5,1fr)}
+.fw.usr{background:#FAFCFA}
+.fw.usr .t{color:var(--brand)}
+.fw .n .side{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:2px;font-family:inherit;font-size:9.5px;letter-spacing:.5px;vertical-align:1px}
+.fw.usr .n .side{background:#E8F1EB;color:#2F6B4F}
+.fw.doc .n .side{background:#F7ECE4;color:#8A4A28}
+
+/* ============ 竞品 ============ */
+.comp-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 28px;margin-bottom:18px}
+.comp-card .ch{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.comp-card .ct{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--brand)}
+.comp-card .cs{font-size:11.5px;color:var(--warm);border:1px solid #E8D3C4;background:var(--warm-soft);padding:2px 9px;border-radius:2px;white-space:nowrap}
+.comp-card .cl{font-size:12.5px;color:var(--ink3);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line2);line-height:1.7}
+.data-chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:#F7F6F2;border:1px solid var(--line2);padding:9px 14px;border-radius:3px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.chip b{display:block;font-size:16px;color:var(--brand);font-family:var(--serif);font-weight:600;margin-bottom:1px;letter-spacing:-.3px}
+.threat{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);background:#F7F6F2;padding:6px 12px;border-radius:2px;margin-top:6px}
+.threat .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.threat.high .dot{background:var(--alert)}
+.threat.mid .dot{background:var(--warm)}
+.threat.low .dot{background:var(--ink3)}
+.take{font-size:13.5px;color:var(--ink2);background:#FAF9F6;border-left:2px solid var(--brand);padding:14px 18px;margin-top:16px;line-height:1.8}
+.take b{color:var(--brand)}
+.ok-s{color:var(--good);font-weight:700}
+.mid-s{color:var(--warm);font-weight:700}
+.no-s{color:#C0BAAE;font-weight:700}
+.gap-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.gap-item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--good);border-radius:3px;padding:20px 20px 22px}
+.gap-item .gn{font-size:11px;letter-spacing:1.5px;color:var(--good);margin-bottom:8px;font-weight:600}
+.gap-item h4{margin:0 0 8px;font-size:15.5px}
+.gap-item p{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0}
+
+/* ============ 用户体验地图 · 一图总览 ============ */
+.jmap-bleed{position:relative;left:50%;transform:translateX(-50%);width:min(1500px,94vw);margin:2px 0 6px}
+.jmap-card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 20px 14px}
+.jmap-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;padding:0 4px}
+.jmap-title{display:flex;align-items:baseline;gap:12px}
+.jmap-title .tag{font-size:11px;letter-spacing:1.5px;color:#fff;background:var(--brand);padding:2px 8px;border-radius:2px;white-space:nowrap}
+.jmap-title h3{margin:0;font-size:19px;letter-spacing:-.2px}
+.jmap-legend{font-size:12px;color:var(--ink2);display:flex;align-items:center;white-space:nowrap}
+.jmap-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 5px 0 12px}
+.jmap-legend .lp{background:var(--alert)}
+.jmap-legend .lo{background:var(--good)}
+.jmap-legend .lops{background:#EFECE5;border:1px solid #D8D3C8;border-radius:2px;margin-left:4px}
+.jmap-legend .lvd{background:#E8F1EB;border:1px solid #3E7A5E;border-radius:2px;margin-left:8px;width:10px;height:9px}
+.jmap-legend .lvp{background:#F7ECE4;border:1px solid #B4472F;border-radius:2px;margin-left:3px;width:10px;height:9px}
+.jmap-legend .sep{color:var(--line);margin:0 6px}
+.jmap-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:3px;background:#fff}
+.jmap-scroll svg{display:block;width:100%;height:auto;min-width:1200px}
+.jmap-cap{font-size:13px;color:var(--ink2);line-height:1.8;padding:13px 4px 4px}
+.jmap-cap b{color:var(--ink);font-weight:600}
+.jmap-sub{display:flex;align-items:baseline;gap:12px;margin:38px 0 2px}
+.jmap-sub .num{font-size:12px;letter-spacing:1.5px;color:var(--warm);font-weight:600}
+.jmap-sub h3{margin:0}
+
+@media(max-width:820px){
+  .jmap-card{padding:14px 12px 10px}
+  .jmap-title h3{font-size:16px}
+  .jmap-scroll svg{min-width:1080px}
+  .jmap-cap{font-size:12.5px}
+  .wrap{padding:0 20px}
+  .gap-list{grid-template-columns:1fr}
+  .canvas{grid-template-columns:1fr;grid-template-areas:"cs" "vp" "ch" "cr" "ka" "kr" "kp" "cost" "rev"}
+  .vp-grid{grid-template-columns:1fr}
+  .is-not{grid-template-columns:1fr}
+  .flywheel{grid-template-columns:1fr}
+  .fw{border-right:none;border-bottom:1px solid var(--line2)}
+  .fw::after{display:none}
+  .pos-line{grid-template-columns:1fr;gap:2px}
+  .stack-row{grid-template-columns:1fr}
+  .stack-row .sl{border-right:none;border-bottom:1px solid var(--line2);padding:10px 16px}
+  h1{font-size:30px}
+  .two-col{grid-template-columns:1fr}
+  .topbar nav{display:none}
+  .stage-head{padding:16px 20px;flex-wrap:wrap}
+  .stage-body{padding:18px 20px 22px}
+  .mono-row{grid-template-columns:1fr;gap:2px}
+  .summary{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="logo">榕树家 · 私域承接战略</span>
+    <nav>
+      <a href="#summary">核心结论</a>
+      <a href="#journey">一 · 用户体验地图</a>
+      <a href="#model">二 · 商业模式与定位</a>
+      <a href="#action">三 · 落地建议</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Product Strategy / 2026.12</div>
+    <h1>从“一次性处方交易”<br>到<em>可长期经营的健康关系</em></h1>
+    <p class="lede">30 万企微私域用户里，90% 正在沉默。这份分析不讨论“怎么把沉默用户再洗一遍”，而是回答一个更前置的问题：为什么我们的链路里，一个“暂时不想吃药的人”没有任何合法的停留位置——以及该为他们造一个什么样的位置。</p>
+    <div class="hero-meta">
+      <div><strong>30万</strong>企微私域存量</div>
+      <div><strong>10%</strong>数日内转付费</div>
+      <div><strong>30–40轮</strong>问诊对话量</div>
+      <div><strong>5小时</strong>单次沟通跨度</div>
+      <div><strong>1.4%</strong>AI中医市场渗透率</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 执行摘要 ================= -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">00</span><h2>核心结论</h2></div>
+    <p class="sec-sub">三句话概括这份分析的判断。后面所有内容，都是这三句话的展开和证据。</p>
+
+    <div class="summary">
+      <div class="item">
+        <div class="idx">01</div>
+        <div>
+          <h4>90% 沉默不是“用户不精准”，是链路只设计了一个出口</h4>
+          <p>现在的路径是一条单行道：不管用户从保险、搜索还是短视频来，不管他处于“刚有点不舒服”还是“已经决定调理”，唯一的成功定义都是<b>开方并付费</b>。没走到这一步的人，系统里没有一个“可以合法待着”的位置，只能沉底。沉默不是流失的结果，是产品结构的必然产物。</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="idx">02</div>
+        <div>
+          <h4>被浪费得最彻底的资产，是用户对自己身体变化的持续观察</h4>
+          <p>舌象是这门生意里唯一同时满足三个条件的数据：用户看得懂、能纵向对比、且是我们独家持有。但现在的 AI 报告是<b>一次性交付物</b>——生成即终点。它本该是关系的起点。对照动态血糖监测（CGM）的实证：把趋势图交给患者自己看，自我管理参与度能提升 45%。舌象有完全相同的潜力，只是我们还没做“序列”。</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="idx">03</div>
+        <div>
+          <h4>要做的是“第二层”，不是“第二个入口”</h4>
+          <p>不要在“更聪明的健康问答”上竞争——那是蚂蚁阿福（1.5 亿用户、免费）的战场；也不要在“医生数量”上竞争——甘草医生 13 万注册医师。我们要做的是把现有交易链路<b>包起来</b>：诊前的观察容器、诊后的陪伴层、医生侧的患者资产看板。一句话：别人卖“这一次的问诊”，我们经营“这个人的三年”。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 一、体验地图 ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>用户体验地图</h2></div>
+    <p class="sec-sub">按用户真实旅程拆成 9 个阶段：从被渠道带进来，到疗程结束后的复诊、转介绍，再到沉默之后的唤醒——最后一段才是 30 万人的主战场。先看 <b>1.1 的一张图总览</b>建立整体印象；<b>1.2</b> 再逐阶段展开——目标、行为、触点、情绪、痛点与机会点，以及还给用户的“内心独白”和能力缺口。</p>
+
+    <!-- ===== 1.1 一图总览 ===== -->
+    <div class="jmap-bleed">
+      <div class="jmap-card">
+        <div class="jmap-top">
+          <div class="jmap-title"><span class="tag">1.1 总览</span><h3>一张图看全 9 个阶段</h3></div>
+          <div class="jmap-legend"><i class="lp"></i>结构性痛点<i class="lo"></i>机会点<i class="lops"></i>运营侧反馈<i class="lvd"></i>数据支持<i class="lvp"></i>部分支持<span class="sep">|</span>情绪值 −2.5 ~ +2.5</div>
+        </div>
+        <div class="jmap-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 907" width="1500" height="907" role="img" aria-label="用户体验地图一图总览：9 个阶段的目标、行为、触点、情绪、痛点与机会点" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0.0" width="1500" height="907" fill="#FFFFFF"/>
+<g>
+<rect x="256" y="12.0" width="152" height="855.1999999999999" fill="#FAF9F6"/>
+<rect x="560" y="12.0" width="152" height="855.1999999999999" fill="#FAF9F6"/>
+<rect x="864" y="12.0" width="152" height="855.1999999999999" fill="#FAF9F6"/>
+<rect x="1168" y="12.0" width="152" height="855.1999999999999" fill="#FAF9F6"/>
+</g>
+<rect x="110" y="12.0" width="140" height="54" rx="4" fill="#F1F0EA" stroke="#6B736F" stroke-opacity="0.28"/>
+<circle cx="126" cy="30.0" r="9.2" fill="#6B736F"/>
+<text x="126" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">1</text>
+<text x="141" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">触达</text>
+<text x="120" y="55.0" font-size="9.6" fill="#6B736F" font-weight="600" letter-spacing="0.3">动机混杂 · 信任赤字</text>
+<rect x="262" y="12.0" width="140" height="54" rx="4" fill="#EDF4EF" stroke="#3E7A5E" stroke-opacity="0.28"/>
+<circle cx="278" cy="30.0" r="9.2" fill="#3E7A5E"/>
+<text x="278" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">2</text>
+<text x="293" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">首次体验</text>
+<text x="272" y="55.0" font-size="9.6" fill="#3E7A5E" font-weight="600" letter-spacing="0.3">全链路最高点</text>
+<rect x="414" y="12.0" width="140" height="54" rx="4" fill="#F1F0EA" stroke="#6B736F" stroke-opacity="0.28"/>
+<circle cx="430" cy="30.0" r="9.2" fill="#6B736F"/>
+<text x="430" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">3</text>
+<text x="445" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">建立连接</text>
+<text x="424" y="55.0" font-size="9.6" fill="#6B736F" font-weight="600" letter-spacing="0.3">关系分水岭</text>
+<rect x="566" y="12.0" width="140" height="54" rx="4" fill="#FBEDE9" stroke="#B4472F" stroke-opacity="0.28"/>
+<circle cx="582" cy="30.0" r="9.2" fill="#B4472F"/>
+<text x="582" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">4</text>
+<text x="597" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">问诊澄清</text>
+<text x="576" y="55.0" font-size="9.6" fill="#B4472F" font-weight="600" letter-spacing="0.3">最低谷 · 流失主战场</text>
+<rect x="718" y="12.0" width="140" height="54" rx="4" fill="#FBEDE9" stroke="#B4472F" stroke-opacity="0.28"/>
+<circle cx="734" cy="30.0" r="9.2" fill="#B4472F"/>
+<text x="734" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">5</text>
+<text x="749" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">决策支付</text>
+<text x="728" y="55.0" font-size="9.6" fill="#B4472F" font-weight="600" letter-spacing="0.3">高流失 · 高客单压力</text>
+<rect x="870" y="12.0" width="140" height="54" rx="4" fill="#F1F0EA" stroke="#6B736F" stroke-opacity="0.28"/>
+<circle cx="886" cy="30.0" r="9.2" fill="#6B736F"/>
+<text x="886" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">6</text>
+<text x="901" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">履约用药</text>
+<text x="880" y="55.0" font-size="9.6" fill="#6B736F" font-weight="600" letter-spacing="0.3">留存生死线</text>
+<rect x="1022" y="12.0" width="140" height="54" rx="4" fill="#EDF4EF" stroke="#3E7A5E" stroke-opacity="0.28"/>
+<circle cx="1038" cy="30.0" r="9.2" fill="#3E7A5E"/>
+<text x="1038" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">7</text>
+<text x="1053" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">疗程效果</text>
+<text x="1032" y="55.0" font-size="9.6" fill="#3E7A5E" font-weight="600" letter-spacing="0.3">复购与口碑的源头</text>
+<rect x="1174" y="12.0" width="140" height="54" rx="4" fill="#F1F0EA" stroke="#6B736F" stroke-opacity="0.28"/>
+<circle cx="1190" cy="30.0" r="9.2" fill="#6B736F"/>
+<text x="1190" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">8</text>
+<text x="1205" y="35.0" font-size="14" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">复诊·转介绍</text>
+<text x="1184" y="55.0" font-size="9.6" fill="#6B736F" font-weight="600" letter-spacing="0.3">复购与口碑的入口</text>
+<rect x="1326" y="12.0" width="140" height="54" rx="4" fill="#FBEDE9" stroke="#B4472F" stroke-opacity="0.28"/>
+<circle cx="1342" cy="30.0" r="9.2" fill="#B4472F"/>
+<text x="1342" y="33.6" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif">9</text>
+<text x="1357" y="35.0" font-size="13.2" font-weight="700" fill="#23282A" font-family="'Songti SC','Source Han Serif SC','Noto Serif SC',Georgia,serif">结束·沉默·唤醒</text>
+<text x="1336" y="55.0" font-size="9.6" fill="#B4472F" font-weight="600" letter-spacing="0.3">30 万人的主战场</text>
+<g>
+<rect x="16" y="72.0" width="88" height="136" fill="#FAF8F4"/>
+<text x="44" y="134.0" font-size="11.5" fill="#5C6468" letter-spacing="1">情绪曲线</text>
+<text x="60" y="151.0" font-size="8.8" fill="#8A918F" text-anchor="middle">−2.5 ~ +2.5</text>
+<line x1="110" y1="138.0" x2="1472" y2="138.0" stroke="#D8D2C4" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M180.0,147.2 C256.0,147.2 256.0,91.8 332.0,91.8 C408.0,91.8 408.0,128.8 484.0,128.8 C560.0,128.8 560.0,184.2 636.0,184.2 C712.0,184.2 712.0,160.2 788.0,160.2 C864.0,160.2 864.0,152.8 940.0,152.8 C1016.0,152.8 1016.0,119.5 1092.0,119.5 C1168.0,119.5 1168.0,143.6 1244.0,143.6 C1320.0,143.6 1320.0,178.7 1396.0,178.7 L1396.0,138 L180.0,138 Z" fill="#2F4A3F" fill-opacity="0.07"/>
+<defs><linearGradient id="mapCurveGrad" x1="180.0" y1="0.0" x2="1396.0" y2="0.0" gradientUnits="userSpaceOnUse"><stop offset="0.0%" stop-color="#8A918F"/><stop offset="12.5%" stop-color="#3E7A5E"/><stop offset="25.0%" stop-color="#8A918F"/><stop offset="37.5%" stop-color="#B4472F"/><stop offset="50.0%" stop-color="#B4472F"/><stop offset="62.5%" stop-color="#8A918F"/><stop offset="75.0%" stop-color="#3E7A5E"/><stop offset="87.5%" stop-color="#8A918F"/><stop offset="100.0%" stop-color="#B4472F"/></linearGradient></defs>
+<path d="M180.0,147.2 C256.0,147.2 256.0,91.8 332.0,91.8 C408.0,91.8 408.0,128.8 484.0,128.8 C560.0,128.8 560.0,184.2 636.0,184.2 C712.0,184.2 712.0,160.2 788.0,160.2 C864.0,160.2 864.0,152.8 940.0,152.8 C1016.0,152.8 1016.0,119.5 1092.0,119.5 C1168.0,119.5 1168.0,143.6 1244.0,143.6 C1320.0,143.6 1320.0,178.7 1396.0,178.7" fill="none" stroke="url(#mapCurveGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180.0" cy="147.2" r="3.8" fill="#fff" stroke="#6B736F" stroke-width="2.1"/>
+<text x="180.0" y="164.2" font-size="9.2" fill="#6B736F" text-anchor="middle" font-weight="700">-0.5</text>
+<circle cx="332.0" cy="91.8" r="4.6" fill="#fff" stroke="#3E7A5E" stroke-width="2.1"/>
+<text x="332.0" y="80.8" font-size="9.2" fill="#3E7A5E" text-anchor="middle" font-weight="700">+2.5</text>
+<circle cx="484.0" cy="128.8" r="3.8" fill="#fff" stroke="#6B736F" stroke-width="2.1"/>
+<text x="484.0" y="117.8" font-size="9.2" fill="#6B736F" text-anchor="middle" font-weight="700">+0.5</text>
+<circle cx="636.0" cy="184.2" r="4.6" fill="#fff" stroke="#B4472F" stroke-width="2.1"/>
+<text x="636.0" y="201.2" font-size="9.2" fill="#B4472F" text-anchor="middle" font-weight="700">-2.5</text>
+<circle cx="788.0" cy="160.2" r="4.6" fill="#fff" stroke="#B4472F" stroke-width="2.1"/>
+<text x="788.0" y="177.2" font-size="9.2" fill="#B4472F" text-anchor="middle" font-weight="700">-1.2</text>
+<circle cx="940.0" cy="152.8" r="3.8" fill="#fff" stroke="#6B736F" stroke-width="2.1"/>
+<text x="940.0" y="169.8" font-size="9.2" fill="#6B736F" text-anchor="middle" font-weight="700">-0.8</text>
+<circle cx="1092.0" cy="119.5" r="4.6" fill="#fff" stroke="#3E7A5E" stroke-width="2.1"/>
+<text x="1092.0" y="108.5" font-size="9.2" fill="#3E7A5E" text-anchor="middle" font-weight="700">+1.0</text>
+<circle cx="1244.0" cy="143.6" r="3.8" fill="#fff" stroke="#6B736F" stroke-width="2.1"/>
+<text x="1244.0" y="160.6" font-size="9.2" fill="#6B736F" text-anchor="middle" font-weight="700">-0.3</text>
+<circle cx="1396.0" cy="178.7" r="4.6" fill="#fff" stroke="#B4472F" stroke-width="2.1"/>
+<text x="1396.0" y="195.7" font-size="9.2" fill="#B4472F" text-anchor="middle" font-weight="700">-2.2</text>
+</g>
+<rect x="16" y="210.0" width="88" height="50.8" fill="#FAF8F4"/>
+<text x="30" y="239.4" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">用户目标</text>
+<line x1="16" y1="210.0" x2="1476" y2="210.0" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="233.0" font-size="12.0" fill="#23282A">解决眼前不适，</text>
+<text x="113" y="250.4" font-size="12.0" fill="#23282A">或好奇身体状态</text>
+<text x="265" y="233.0" font-size="12.0" fill="#23282A">知道“我什么问题、</text>
+<text x="265" y="250.4" font-size="12.0" fill="#23282A">严不严重”</text>
+<text x="417" y="233.0" font-size="12.0" fill="#23282A">你是谁？能帮我什么？</text>
+<text x="417" y="250.4" font-size="12.0" fill="#23282A">会不会推销？</text>
+<text x="569" y="233.0" font-size="12.0" fill="#23282A">被理解、被认真对待、</text>
+<text x="569" y="250.4" font-size="12.0" fill="#23282A">尽快知道怎么办</text>
+<text x="721" y="233.0" font-size="12.0" fill="#23282A">值不值？要不要现在买？</text>
+<text x="721" y="250.4" font-size="12.0" fill="#23282A">会不会白花？</text>
+<text x="873" y="233.0" font-size="12.0" fill="#23282A">顺利拿药、知道怎么喝</text>
+<text x="873" y="250.4" font-size="12.0" fill="#23282A">有反应时有人问</text>
+<text x="1025" y="233.0" font-size="12.0" fill="#23282A">有没有效？要不要继续？</text>
+<text x="1025" y="250.4" font-size="12.0" fill="#23282A">怎么巩固？</text>
+<text x="1177" y="233.0" font-size="12.0" fill="#23282A">要不要巩固？</text>
+<text x="1177" y="250.4" font-size="12.0" fill="#23282A">好医生想推荐给亲友</text>
+<text x="1329" y="233.0" font-size="12.0" fill="#23282A">好了就不需要；</text>
+<text x="1329" y="250.4" font-size="12.0" fill="#23282A">没好不想再花；先放着</text>
+<rect x="16" y="260.8" width="88" height="68.19999999999999" fill="#FAF8F4"/>
+<text x="30" y="298.9" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">典型行为</text>
+<line x1="16" y1="260.8" x2="1476" y2="260.8" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="283.8" font-size="12.0" fill="#23282A">搜症状、刷短视频、</text>
+<text x="113" y="301.2" font-size="12.0" fill="#23282A">或保险活动 → 舌诊工具</text>
+<text x="265" y="283.8" font-size="12.0" fill="#23282A">拍照 → 答题 →</text>
+<text x="265" y="301.2" font-size="12.0" fill="#23282A">读报告 → 截图分享</text>
+<text x="417" y="283.8" font-size="12.0" fill="#23282A">扫码即加上 →</text>
+<text x="417" y="301.2" font-size="12.0" fill="#23282A">欢迎语让重发舌象 →</text>
+<text x="417" y="318.6" font-size="12.0" fill="#23282A">基础提问 → 消息没人回</text>
+<text x="569" y="283.8" font-size="12.0" fill="#23282A">答十问 → 放下手机 →</text>
+<text x="569" y="301.2" font-size="12.0" fill="#23282A">几小时后回来 →</text>
+<text x="569" y="318.6" font-size="12.0" fill="#23282A">忘记说到哪</text>
+<text x="721" y="283.8" font-size="12.0" fill="#23282A">看方案 → 收到报价 →</text>
+<text x="721" y="301.2" font-size="12.0" fill="#23282A">问时长、问副作用 →</text>
+<text x="721" y="318.6" font-size="12.0" fill="#23282A">问家人 → 放弃或拖延</text>
+<text x="873" y="283.8" font-size="12.0" fill="#23282A">查物流 → 收药 →</text>
+<text x="873" y="301.2" font-size="12.0" fill="#23282A">第一口 → 出现反应 →</text>
+<text x="873" y="318.6" font-size="12.0" fill="#23282A">问医生或停药</text>
+<text x="1025" y="283.8" font-size="12.0" fill="#23282A">凭感觉判断 → 问医生 →</text>
+<text x="1025" y="301.2" font-size="12.0" fill="#23282A">被说继续吃 → 半信半疑</text>
+<text x="1177" y="283.8" font-size="12.0" fill="#23282A">疗程结束 → 等医助问 →</text>
+<text x="1177" y="301.2" font-size="12.0" fill="#23282A">忙起来没回 →</text>
+<text x="1177" y="318.6" font-size="12.0" fill="#23282A">发名片、拉群推荐</text>
+<text x="1329" y="283.8" font-size="12.0" fill="#23282A">停药 → 不再联系 →</text>
+<text x="1329" y="301.2" font-size="12.0" fill="#23282A">收到群发 → 已读不回</text>
+<text x="1329" y="318.6" font-size="12.0" fill="#23282A">或屏蔽</text>
+<rect x="16" y="329.0" width="88" height="50.8" fill="#FAF8F4"/>
+<text x="30" y="358.4" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">关键触点</text>
+<line x1="16" y1="329.0" x2="1476" y2="329.0" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="352.0" font-size="12.0" fill="#5C6468">信息流、搜索、短视频、</text>
+<text x="113" y="369.4" font-size="12.0" fill="#5C6468">保险权益页</text>
+<text x="265" y="352.0" font-size="12.0" fill="#5C6468">舌诊 H5、AI 报告页</text>
+<text x="265" y="369.4" font-size="12.0" fill="#5C6468">与分享截图</text>
+<text x="417" y="352.0" font-size="12.0" fill="#5C6468">企微欢迎语、</text>
+<text x="417" y="369.4" font-size="12.0" fill="#5C6468">资质卡片与医生名片</text>
+<text x="569" y="352.0" font-size="12.0" fill="#5C6468">企微文字、图片</text>
+<text x="569" y="369.4" font-size="12.0" fill="#5C6468">（不支持语音、视频）</text>
+<text x="721" y="352.0" font-size="12.0" fill="#5C6468">处方图、方案报价、</text>
+<text x="721" y="369.4" font-size="12.0" fill="#5C6468">支付码</text>
+<text x="873" y="352.0" font-size="12.0" fill="#5C6468">物流通知、说明书、</text>
+<text x="873" y="369.4" font-size="12.0" fill="#5C6468">企微咨询</text>
+<text x="1025" y="352.0" font-size="12.0" fill="#5C6468">企微随访、复诊提醒、</text>
+<text x="1025" y="369.4" font-size="12.0" fill="#5C6468">舌象复拍</text>
+<text x="1177" y="352.0" font-size="12.0" fill="#5C6468">复诊消息、疗程小结、</text>
+<text x="1177" y="369.4" font-size="12.0" fill="#5C6468">医生名片</text>
+<text x="1329" y="352.0" font-size="12.0" fill="#5C6468">群发消息、朋友圈、</text>
+<text x="1329" y="369.4" font-size="12.0" fill="#5C6468">节日问候</text>
+<rect x="16" y="379.8" width="88" height="50.8" fill="#FAF8F4"/>
+<text x="30" y="409.2" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">情绪状态</text>
+<line x1="16" y1="379.8" x2="1476" y2="379.8" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="402.8" font-size="12.0" fill="#23282A">偏冷，对“卖中药的”</text>
+<text x="113" y="420.2" font-size="12.0" fill="#23282A">高度警惕</text>
+<text x="265" y="402.8" font-size="12.0" fill="#23282A">兴奋：“说得挺像我”</text>
+<text x="265" y="420.2" font-size="12.0" fill="#23282A">全链路唯一高点</text>
+<text x="417" y="402.8" font-size="12.0" fill="#23282A">期待中带戒备，</text>
+<text x="417" y="420.2" font-size="12.0" fill="#23282A">窗口仅几十分钟</text>
+<text x="569" y="402.8" font-size="12.0" fill="#23282A">烦躁、疲惫、隐私不适，</text>
+<text x="569" y="420.2" font-size="12.0" fill="#23282A">全链路最低谷</text>
+<text x="721" y="402.8" font-size="12.0" fill="#23282A">犹豫、价格敏感、怕无效</text>
+<text x="873" y="402.8" font-size="12.0" fill="#23282A">期待转焦虑，</text>
+<text x="873" y="420.2" font-size="12.0" fill="#23282A">前 3 天最脆弱</text>
+<text x="1025" y="402.8" font-size="12.0" fill="#23282A">波动：靠记忆判断，</text>
+<text x="1025" y="420.2" font-size="12.0" fill="#23282A">记不住两周前的自己</text>
+<text x="1177" y="402.8" font-size="12.0" fill="#23282A">温和而犹豫，</text>
+<text x="1177" y="420.2" font-size="12.0" fill="#23282A">“再想想”成默认</text>
+<text x="1329" y="402.8" font-size="12.0" fill="#23282A">淡漠：</text>
+<text x="1329" y="420.2" font-size="12.0" fill="#23282A">“这跟我没关系”</text>
+<rect x="16" y="430.6" width="88" height="230.6" fill="#FAF8F4"/>
+<text x="30" y="549.9" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">结构性痛点</text>
+<line x1="16" y1="430.6" x2="1476" y2="430.6" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">入口动机不一，</tspan></text>
+<rect x="126" y="461.8" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="144" y="470.6" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="165" y="471.0" font-size="12.0" fill="#23282A">首屏却同一套</text>
+
+<text x="113" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">医疗广告天然</tspan></text>
+<text x="126" y="508.8" font-size="12.0" fill="#23282A">信任赤字</text>
+<text x="265" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">一次性报告，</tspan></text>
+<rect x="278" y="461.8" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="296" y="470.6" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="317" y="471.0" font-size="12.0" fill="#23282A">不能存档对比</text>
+
+<text x="265" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">一次误判，</tspan></text>
+<text x="278" y="508.8" font-size="12.0" fill="#23282A">否定整个平台</text>
+<text x="265" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan></text>
+<rect x="283" y="520.0" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="301" y="528.8" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="322" y="529.2" font-size="12.0" fill="#23282A">只能截图，</text>
+
+<text x="278" y="546.6" font-size="12.0" fill="#23282A">缺“分享给家人”体验</text>
+<text x="417" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">舌诊进来仍重发舌象</tspan></text>
+<rect x="430" y="461.8" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="448" y="470.6" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="469" y="471.0" font-size="12.0" fill="#23282A">等于报告白做</text>
+
+<text x="417" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">有资质背书，</tspan></text>
+<text x="430" y="508.8" font-size="12.0" fill="#23282A">但缺可验证凭据</text>
+<text x="417" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">添加时无医助承接，</tspan></text>
+<rect x="430" y="537.4" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="448" y="546.2" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="469" y="546.6" font-size="12.0" fill="#23282A">后续难沟通</text>
+
+<text x="417" y="565.0" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">④</tspan><tspan dx="3">有主诉却未顺势问询</tspan></text>
+<text x="569" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">聊天承载表单，</tspan></text>
+
+<rect x="582" y="461.8" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="600" y="470.6" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="621" y="471.0" font-size="12.0" fill="#23282A">30–40 轮必断裂</text>
+<text x="569" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">拖到 5 小时，</tspan></text>
+<rect x="582" y="499.6" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="600" y="508.4" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="621" y="508.8" font-size="12.0" fill="#23282A">热度归零</text>
+
+<text x="569" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">多无明确主诉，</tspan></text>
+<text x="582" y="546.6" font-size="12.0" fill="#23282A">问诊难聚焦</text>
+<text x="721" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">已开方报价未下单</tspan></text>
+<text x="734" y="471.0" font-size="12.0" fill="#23282A">流失 32.9%，无记录</text>
+<text x="721" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">只有买或不买，</tspan></text>
+<rect x="734" y="499.6" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="752" y="508.4" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="773" y="508.8" font-size="12.0" fill="#23282A">没有小规格</text>
+
+<text x="721" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">病历不可见带不走，</tspan></text>
+<text x="734" y="546.6" font-size="12.0" fill="#23282A">缺下次复诊约定</text>
+<text x="873" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">跟进靠医助长文本，</tspan></text>
+<text x="886" y="471.0" font-size="12.0" fill="#23282A">不可管理、不可复用</text>
+<text x="873" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">缺置顶说明卡片，</tspan></text>
+<rect x="886" y="499.6" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="904" y="508.4" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="925" y="508.8" font-size="12.0" fill="#23282A">也缺提醒与打卡</text>
+
+<text x="873" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">缺用药反馈闭环，</tspan></text>
+<rect x="886" y="537.4" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="904" y="546.2" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="925" y="546.6" font-size="12.0" fill="#23282A">反馈记录 0 条</text>
+<text x="873" y="565.0" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">④</tspan><tspan dx="3">订单详情看不到物流</tspan></text>
+
+<text x="1025" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">没有基线，</tspan></text>
+<rect x="1038" y="461.8" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="1056" y="470.6" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="1077" y="471.0" font-size="12.0" fill="#23282A">就感受不到变化</text>
+
+<text x="1025" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">效果判断全靠</tspan></text>
+<text x="1038" y="508.8" font-size="12.0" fill="#23282A">用户主观记忆</text>
+<text x="1025" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">医生缺“证据”</tspan></text>
+<rect x="1038" y="537.4" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="1056" y="546.2" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="1077" y="546.6" font-size="12.0" fill="#23282A">说服用户继续</text>
+
+<text x="1177" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">医助重心在初诊，</tspan></text>
+<rect x="1190" y="461.8" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="1208" y="470.6" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="1229" y="471.0" font-size="12.0" fill="#23282A">复诊跟进不及时</text>
+
+<text x="1177" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">转介绍留在微信，</tspan></text>
+<rect x="1190" y="499.6" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="1208" y="508.4" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="1229" y="508.8" font-size="12.0" fill="#23282A">档案沉淀不下来</text>
+
+<text x="1329" y="453.6" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">①</tspan><tspan dx="3">没有毕业仪式，</tspan></text>
+<rect x="1342" y="461.8" width="36" height="12" rx="2.2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="1360" y="470.6" font-size="7.6" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<text x="1381" y="471.0" font-size="12.0" fill="#23282A">也没有下次约定</text>
+
+<text x="1329" y="491.4" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">②</tspan><tspan dx="3">唤醒内容</tspan></text>
+<rect x="1342" y="499.6" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="1360" y="508.4" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="1381" y="508.8" font-size="12.0" fill="#23282A">与用户无关</text>
+
+<text x="1329" y="529.2" font-size="12.0" fill="#23282A"><tspan fill="#B4472F" font-weight="700">③</tspan><tspan dx="3">沉默用户</tspan></text>
+<rect x="1342" y="537.4" width="36" height="12" rx="2.2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="1360" y="546.2" font-size="7.6" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="1381" y="546.6" font-size="12.0" fill="#23282A">没有分层</text>
+
+<rect x="16" y="661.2" width="88" height="206.0" fill="#FAF8F4"/>
+<text x="30" y="768.2" font-size="11.3" fill="#5C6468" letter-spacing="0.6" font-weight="600">机会点</text>
+<line x1="417" y1="574" x2="548" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="417" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="422" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="417" y="606.0" font-size="8.8" fill="#5E5A52">加粉建档流失情形：不开口｜</text>
+<text x="417" y="618.4" font-size="8.8" fill="#5E5A52">只回嗯/好｜一上来问价｜不需要｜</text>
+<text x="417" y="630.8" font-size="8.8" fill="#5E5A52">秒删；破冰建联流失情形：</text>
+<text x="417" y="643.2" font-size="8.8" fill="#5E5A52">不上传舌象、不会拍｜不提供主诉｜</text>
+<text x="417" y="655.6" font-size="8.8" fill="#5E5A52">上传后删除</text>
+<line x1="569" y1="574" x2="700" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="569" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="574" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="569" y="606.0" font-size="8.8" fill="#5E5A52">问诊采集流失情形：填一半｜</text>
+<text x="569" y="618.4" font-size="8.8" fill="#5E5A52">缺资料｜不愿传检查单｜嫌麻烦｜</text>
+<text x="569" y="630.8" font-size="8.8" fill="#5E5A52">医生没接诊｜不信</text>
+<line x1="721" y1="574" x2="852" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="721" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="726" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="721" y="606.0" font-size="8.8" fill="#5E5A52">异议决策流失情形：贵｜不信｜</text>
+<text x="721" y="618.4" font-size="8.8" fill="#5E5A52">怕没效｜怕副作用｜不急｜家人｜</text>
+<text x="721" y="630.8" font-size="8.8" fill="#5E5A52">比价｜明确拒绝｜沉默</text>
+<line x1="873" y1="574" x2="1004" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="873" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="878" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="873" y="606.0" font-size="8.8" fill="#5E5A52">履约服药流失情形：地址不全｜</text>
+<text x="873" y="618.4" font-size="8.8" fill="#5E5A52">物流异常｜没开始｜不会吃｜</text>
+<text x="873" y="630.8" font-size="8.8" fill="#5E5A52">漏服｜不适｜想停药｜投诉退款｜</text>
+<text x="873" y="643.2" font-size="8.8" fill="#5E5A52">疗程末未续</text>
+<line x1="1025" y1="574" x2="1156" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="1025" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="1030" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="1025" y="606.0" font-size="8.8" fill="#5E5A52">复诊调方流失情形：不拍舌｜</text>
+<text x="1025" y="618.4" font-size="8.8" fill="#5E5A52">不填症状｜觉得好了｜没效果｜</text>
+<text x="1025" y="630.8" font-size="8.8" fill="#5E5A52">不适</text>
+<line x1="1177" y1="574" x2="1308" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="1177" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="1182" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="1177" y="606.0" font-size="8.8" fill="#5E5A52">复诊调方流失情形：到期未复诊｜</text>
+<text x="1177" y="618.4" font-size="8.8" fill="#5E5A52">逾期｜复诊开方未付｜想换医生；</text>
+<text x="1177" y="630.8" font-size="8.8" fill="#5E5A52">复购疗程流失情形：疗程末未续｜</text>
+<text x="1177" y="643.2" font-size="8.8" fill="#5E5A52">忘记｜比价｜丸剂卡未用｜</text>
+<text x="1177" y="655.6" font-size="8.8" fill="#5E5A52">久未复购</text>
+<line x1="1329" y1="574" x2="1460" y2="574" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="1329" y="580" width="55" height="14.5" rx="2" fill="#EFECE5"/>
+<text x="1334" y="590.6" font-size="8.6" fill="#6B6152" font-weight="600" letter-spacing="0.3">运营侧反馈</text>
+<text x="1329" y="606.0" font-size="8.8" fill="#5E5A52">沉睡召回流失情形：7–14天｜</text>
+<text x="1329" y="618.4" font-size="8.8" fill="#5E5A52">15–30天｜30–60天｜60天+</text>
+<text x="1329" y="630.8" font-size="8.8" fill="#5E5A52">已删除｜退款/投诉后｜换季唤醒｜</text>
+<text x="1329" y="643.2" font-size="8.8" fill="#5E5A52">转介绍</text>
+<line x1="16" y1="661.2" x2="1476" y2="661.2" stroke="#E6E1D5" stroke-width="1"/>
+<text x="113" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">按来源做</tspan></text>
+<text x="126" y="701.6" font-size="12.0" fill="#23282A">“第一句话”分流</text>
+<text x="113" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">先给价值、后要关系</tspan></text>
+<text x="113" y="742.4" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">主动说 AI 有局限，</tspan></text>
+<text x="126" y="759.8" font-size="12.0" fill="#23282A">反而更可信</text>
+<text x="265" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">报告变账号资产，</tspan></text>
+<text x="278" y="701.6" font-size="12.0" fill="#23282A">建舌象档案</text>
+<text x="265" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">分级、人话解释、</tspan></text>
+<text x="278" y="739.4" font-size="12.0" fill="#23282A">下一步做什么</text>
+<text x="265" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">4 周后复拍，</tspan></text>
+<text x="278" y="777.2" font-size="12.0" fill="#23282A">看变化趋势</text>
+<text x="265" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">一键分享，带</tspan></text>
+<text x="278" y="815.0" font-size="12.0" fill="#23282A">“再测一次”入口</text>
+<text x="417" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">首条消息直接</tspan></text>
+<text x="430" y="701.6" font-size="12.0" fill="#23282A">引用他的报告</text>
+<text x="417" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">说清身份边界、</tspan></text>
+<text x="430" y="739.4" font-size="12.0" fill="#23282A">执业编号可查</text>
+<text x="417" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">报告摘要带入问诊，</tspan></text>
+<text x="430" y="777.2" font-size="12.0" fill="#23282A">不重复问</text>
+<text x="417" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">忙时 AI 先接住，</tspan></text>
+<text x="430" y="815.0" font-size="12.0" fill="#23282A">并给首响承诺</text>
+<text x="569" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">结构化问诊 + AI</tspan></text>
+<text x="582" y="701.6" font-size="12.0" fill="#23282A">预问诊，压到 10 轮</text>
+<text x="569" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">先定主诉，</tspan></text>
+<text x="582" y="739.4" font-size="12.0" fill="#23282A">再展开十问</text>
+<text x="569" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">语音转写、</tspan></text>
+<text x="582" y="777.2" font-size="12.0" fill="#23282A">预约制视频问诊</text>
+<text x="569" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">进度可见，可存草稿</tspan></text>
+<text x="582" y="815.0" font-size="12.0" fill="#23282A">不断线</text>
+<text x="721" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">梯度产品，</tspan></text>
+<text x="734" y="701.6" font-size="12.0" fill="#23282A">拆解报价构成</text>
+<text x="721" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">同类人群效果数据</tspan></text>
+<text x="734" y="739.4" font-size="12.0" fill="#23282A">降不确定</text>
+<text x="721" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">给出可带走的</tspan></text>
+<text x="734" y="777.2" font-size="12.0" fill="#23282A">病历档案</text>
+<text x="721" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">“无效怎么办”前置，</tspan></text>
+<text x="734" y="815.0" font-size="12.0" fill="#23282A">比承诺更可信</text>
+<text x="721" y="835.4" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">⑤</tspan><tspan dx="3">记录关闭原因，</tspan></text>
+<text x="734" y="852.8" font-size="12.0" fill="#23282A">报价话术留痕</text>
+<text x="873" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">签收即触发</tspan></text>
+<text x="886" y="701.6" font-size="12.0" fill="#23282A">Day 1/3/7 主动关怀</text>
+<text x="873" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">每日用药提醒、</tspan></text>
+<text x="886" y="739.4" font-size="12.0" fill="#23282A">用药打卡</text>
+<text x="873" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">置顶一张“怎么喝”</tspan></text>
+<text x="886" y="777.2" font-size="12.0" fill="#23282A">说明卡片</text>
+<text x="873" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">常见反应自助查，</tspan></text>
+<text x="886" y="815.0" font-size="12.0" fill="#23282A">一键转医生</text>
+<text x="1025" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">舌象复拍 + 量表，</tspan></text>
+<text x="1038" y="701.6" font-size="12.0" fill="#23282A">变化可视化</text>
+<text x="1025" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">每 2 周一份</tspan></text>
+<text x="1038" y="739.4" font-size="12.0" fill="#23282A">疗程小结</text>
+<text x="1025" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">把改善晒出来，</tspan></text>
+<text x="1038" y="777.2" font-size="12.0" fill="#23282A">成为口碑素材</text>
+<text x="1177" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">档案触发复诊节点，</tspan></text>
+<text x="1190" y="701.6" font-size="12.0" fill="#23282A">自动推送</text>
+<text x="1177" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">现在复诊、稍后提醒、</tspan></text>
+<text x="1190" y="739.4" font-size="12.0" fill="#23282A">转维护三选一</text>
+<text x="1177" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">复诊只确认：</tspan></text>
+<text x="1190" y="777.2" font-size="12.0" fill="#23282A">“哪里变了”</text>
+<text x="1177" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">分享带档案，</tspan></text>
+<text x="1190" y="815.0" font-size="12.0" fill="#23282A">绑定推荐关系</text>
+<text x="1329" y="684.2" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">①</tspan><tspan dx="3">用“他的数据”唤醒，</tspan></text>
+<text x="1342" y="701.6" font-size="12.0" fill="#23282A">不推活动</text>
+<text x="1329" y="722.0" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">②</tspan><tspan dx="3">设疗程终点与</tspan></text>
+<text x="1342" y="739.4" font-size="12.0" fill="#23282A">下次复查节点</text>
+<text x="1329" y="759.8" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">③</tspan><tspan dx="3">四层分层，</tspan></text>
+<text x="1342" y="777.2" font-size="12.0" fill="#23282A">各用各的策略</text>
+<text x="1329" y="797.6" font-size="12.0" fill="#23282A"><tspan fill="#3E7A5E" font-weight="700">④</tspan><tspan dx="3">一键“又不舒服了”</tspan></text>
+<text x="1342" y="815.0" font-size="12.0" fill="#23282A">带回医生</text>
+<line x1="16" y1="867.2" x2="1476" y2="867.2" stroke="#E6E1D5" stroke-width="1"/>
+<g stroke="#EBE7DD" stroke-width="1">
+<line x1="256" y1="210.0" x2="256" y2="867.2"/>
+<line x1="408" y1="210.0" x2="408" y2="867.2"/>
+<line x1="560" y1="210.0" x2="560" y2="867.2"/>
+<line x1="712" y1="210.0" x2="712" y2="867.2"/>
+<line x1="864" y1="210.0" x2="864" y2="867.2"/>
+<line x1="1016" y1="210.0" x2="1016" y2="867.2"/>
+<line x1="1168" y1="210.0" x2="1168" y2="867.2"/>
+<line x1="1320" y1="210.0" x2="1320" y2="867.2"/>
+</g>
+<circle cx="22" cy="881.7" r="3.4" fill="#B4472F"/>
+<text x="30" y="885.2" font-size="10" fill="#5C6468">结构性痛点</text>
+<circle cx="98" cy="881.7" r="3.4" fill="#3E7A5E"/>
+<text x="106" y="885.2" font-size="10" fill="#5C6468">机会点</text>
+<rect x="158" y="877.2" width="12" height="9" rx="1.5" fill="#EFECE5" stroke="#D8D3C8" stroke-width="0.8"/>
+<text x="175" y="885.2" font-size="10" fill="#5C6468">运营侧反馈</text>
+<rect x="234" y="876.6" width="42" height="11.5" rx="2" fill="#E8F1EB" stroke="#3E7A5E" stroke-opacity="0.4"/>
+<text x="255" y="885.2" font-size="8.0" fill="#2F6B4F" text-anchor="middle" font-weight="600">数据支持</text>
+<rect x="281" y="876.6" width="42" height="11.5" rx="2" fill="#F7ECE4" stroke="#B4472F" stroke-opacity="0.4"/>
+<text x="302" y="885.2" font-size="8.0" fill="#8A4A28" text-anchor="middle" font-weight="600">部分支持</text>
+<text x="336" y="885.2" font-size="10" fill="#8A918F">· 每个阶段按时间从左到右排列；情绪曲线 0 为中性，数值越高体验越好 · 详细版见分阶段卡片</text>
+<text x="1476" y="885.2" font-size="10" fill="#8A918F" text-anchor="end">用户体验地图 · 9 阶段总览</text>
+</svg>
+        </div>
+        <div class="jmap-cap"><b>先看形状：全链路只有一次情绪高点（AI 报告生成），问诊中段是最低谷；疗程效果是第二次机会，却在复诊与转介绍处再次失守，随即断崖式转入沉默。</b>结构性痛点文字前的小标签为数据库验证结论（绿色「数据支持」、暖色「部分支持」）；各阶段痛点区底部的灰色「运营侧反馈」为运营口径的主要流失情形（工作簿 4），按“xx流失情形：…”列示。本图为浓缩版总览，同目录另存图片版《用户体验地图_总览.png》便于汇报取用；下文 1.2 逐阶段保留完整说明。</div>
+      </div>
+    </div>
+
+    <!-- ===== 1.2 分阶段详解 ===== -->
+    <div class="jmap-sub"><span class="num">1.2</span><h3>分阶段详解：情绪曲线与 9 个阶段</h3></div>
+
+    <div class="vlegend"><span class="pv ok">数据支持</span><span class="pv part">数据部分支持</span><span class="pv ops">运营侧反馈</span><span>结构性痛点中带徽章者，已逐条放回数据库校验（2026-12-22 快照）：<b class="ok">数据支持</b> 9 条、<b class="part">数据部分支持</b> 8 条，徽章下灰底小字为支撑数据；未带徽章的 7 条中，6 条暂无字段可证（待补埋点）、1 条为物流信息新增（待补验证），另 3 条已按数据反证改写、正文内含实测数据。逐条证据见《用户旅程痛点_数据验证报告》。另带「运营侧反馈」徽章者同属结构性痛点，内容来自运营侧口径（工作簿 4，各阶段的主要流失情形），已并入各阶段痛点列表，与数据验证互为印证，口径不同、不混算。</span></div>
+
+    <div class="chart-box">
+      <svg viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8A918F"/>
+            <stop offset="12%" stop-color="#3E7A5E"/>
+            <stop offset="38%" stop-color="#B4472F"/>
+            <stop offset="55%" stop-color="#B4472F"/>
+            <stop offset="73%" stop-color="#3E7A5E"/>
+            <stop offset="86%" stop-color="#8A918F"/>
+            <stop offset="100%" stop-color="#B4472F"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2F4A3F" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#2F4A3F" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 零线 -->
+        <line x1="40" y1="130" x2="960" y2="130" stroke="#D8D2C4" stroke-width="1" stroke-dasharray="5 5"/>
+        <text x="40" y="122" font-size="10" fill="#A8A296" letter-spacing="1">情绪中性线</text>
+
+        <!-- 面积 -->
+        <path d="M60,147.5 C115,147.5 115,42.5 170,42.5 C225,42.5 225,112.5 280,112.5 C335,112.5 335,217.5 390,217.5 C445,217.5 445,172 500,172 C555,172 555,158 610,158 C665,158 665,95 720,95 C775,95 775,140.5 830,140.5 C885,140.5 885,207 940,207 L940,130 L60,130 Z" fill="url(#areaGrad)"/>
+
+        <!-- 曲线 -->
+        <path d="M60,147.5 C115,147.5 115,42.5 170,42.5 C225,42.5 225,112.5 280,112.5 C335,112.5 335,217.5 390,217.5 C445,217.5 445,172 500,172 C555,172 555,158 610,158 C665,158 665,95 720,95 C775,95 775,140.5 830,140.5 C885,140.5 885,207 940,207"
+              fill="none" stroke="url(#curveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- 数据点 -->
+        <circle cx="60" cy="147.5" r="5" fill="#fff" stroke="#8A918F" stroke-width="2"/>
+        <circle cx="170" cy="42.5" r="6" fill="#fff" stroke="#3E7A5E" stroke-width="2.5"/>
+        <circle cx="280" cy="112.5" r="5" fill="#fff" stroke="#8A918F" stroke-width="2"/>
+        <circle cx="390" cy="217.5" r="6" fill="#fff" stroke="#B4472F" stroke-width="2.5"/>
+        <circle cx="500" cy="172" r="5" fill="#fff" stroke="#8A918F" stroke-width="2"/>
+        <circle cx="610" cy="158" r="5" fill="#fff" stroke="#8A918F" stroke-width="2"/>
+        <circle cx="720" cy="95" r="5" fill="#fff" stroke="#3E7A5E" stroke-width="2"/>
+        <circle cx="830" cy="140.5" r="5" fill="#fff" stroke="#8A918F" stroke-width="2"/>
+        <circle cx="940" cy="207" r="6" fill="#fff" stroke="#B4472F" stroke-width="2.5"/>
+
+        <!-- 关键标注 -->
+        <text x="170" y="30" font-size="11" fill="#3E7A5E" text-anchor="middle" font-weight="600">唯一高点：报告生成</text>
+        <text x="390" y="246" font-size="11" fill="#B4472F" text-anchor="middle" font-weight="600">最低谷：问诊中段</text>
+        <text x="842" y="123" font-size="10.5" fill="#B4472F" text-anchor="start" font-weight="600">失守：复诊·转介绍</text>
+        <text x="940" y="236" font-size="11" fill="#B4472F" text-anchor="middle" font-weight="600">断崖：转入沉默</text>
+
+        <!-- 阶段标签 -->
+        <g font-size="10.5" fill="#5C6468" text-anchor="middle">
+          <text x="60" y="266">触达</text>
+          <text x="170" y="266">首次体验</text>
+          <text x="280" y="266">建立连接</text>
+          <text x="390" y="266">问诊澄清</text>
+          <text x="500" y="266">决策支付</text>
+          <text x="610" y="266">履约用药</text>
+          <text x="720" y="266">疗程效果</text>
+          <text x="830" y="266">复诊·转介绍</text>
+          <text x="940" y="266">结束·沉默</text>
+        </g>
+      </svg>
+      <div class="chart-cap">
+        <b>全链路只有一次情绪高点（AI 报告生成）；疗程效果是第二次机会（+1.0），却在复诊与转介绍处再次跌破零线（-0.3），随后断崖式转入沉默。</b>
+        这意味着：我们最有效的“拉新动作”和“承接动作”之间，隔着 5 个小时的对话和 30 多次往复；好不容易靠效果攒下的信任，又在“复诊没人按时跟、转介绍无处落地”里漏掉了。
+      </div>
+    </div>
+
+    <!-- ===== 阶段 1 ===== -->
+    <div class="stage s-mid">
+      <div class="stage-head">
+        <span class="stage-idx">1</span>
+        <span class="stage-title">触达：被一条广告、一个搜索结果、一段短视频带进来</span>
+        <span class="stage-tag">动机混杂 · 信任赤字</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">解决眼前不适（胃胀、失眠、乏力、月经不调、皮肤问题），或只是好奇“我身体到底什么状态”。购买过健康险的用户目标更模糊——想做一次健康评估，而不是看病。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">搜索“舌苔厚白是什么原因” → 点进搜索结果页 → 看到舌诊工具；或刷到舌诊科普短视频 → 点链接；或保险/活动渠道跳转。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">信息流广告、搜索结果承接页、短视频、公众号文章、保险权益页、异业活动页。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">中性偏冷。有真实困扰，但对“又一个卖中药的”高度警惕。</div></div>
+
+        <div class="quote">我就想知道我这舌头到底怎么回事。别一上来就让我加微信、买药。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>入口动机完全不统一。</b><span class="pv part">数据部分支持</span>搜索来的人带着明确症状，保险来的人只是“顺手做个评估”，短视频来的人可能是猎奇。但落地页和第一句话是同一套，导致高意向的人觉得浅，低意向的人觉得被推销。<span class="pdata part"><b>数据</b>90 天新增好友 21.39 万、来自 12 类渠道；分来源首单转化 2.1%–14.9%（差 7 倍）。“落地页同一套”属配置问题，行为表无法证明。</span></li><li><b>医疗广告天然信任赤字。</b>用户会下意识判断“这是不是莆田系”，而语言的过度承诺会直接触发防御。</li></ul>
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>按来源做“第一句话”分流。</b>搜索用户首屏直接给“你的症状可能对应哪 3 种情况”；保险用户首屏给“年度健康体检报告”；活动用户给即时反馈。同一个工具，三种叙事。</li>
+              <li><b>先给价值、后要关系。</b>报告先完整给，再用“保存下来、以后能对比”作为加微理由——而不是“加微信看完整版”。前者是服务，后者是交换。</li>
+              <li><b>用“不确定”换信任。</b>主动说“AI 判断有局限，严重情况需要医生面诊”，反而比夸准确更能建立专业感。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong>渠道归因能力已有规划（Phase 1），但缺少<span style="color:var(--alert)">“分人群首屏内容”</span>——技术上要支持同一工具按 source 参数渲染不同首屏文案与引导路径。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 2 ===== -->
+    <div class="stage s-high">
+      <div class="stage-head">
+        <span class="stage-idx">2</span>
+        <span class="stage-title">首次体验：拍照舌诊，拿到一份 AI 健康报告</span>
+        <span class="stage-tag">全链路情绪最高点</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">得到关于自己的一个解释：我这是什么问题、严不严重、要不要管。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">拍舌照（可能反复拍几次）→ 回答 5–10 道基础题 → 等待生成 → 逐字读报告 → 截图发给家人/朋友。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">舌诊 H5 / 小程序、AI 报告页、分享截图。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">兴奋。“说得挺像我”“原来我这是脾虚”。这是全链路唯一的高点，也是转化率最高的窗口。</div></div>
+
+        <div class="quote">这个报告挺准的。那接下来呢？它就没了？</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>报告是一次性交付物。</b><span class="pv ok">数据支持</span>关掉页面就消失，不能存档、不能回看、不能和三个月后对比。用户拿到的是一张“诊断书”，不是一份“档案”。<span class="pdata "><b>数据</b>小程序档案 11,956 人 / 46,556 条，剔除 5 个大户后 11,471 人仅有 1 条；拍舌象用户 84.3% 有 ≥2 张，但平均 2.98 张/诊次，属同诊次重拍，不是纵向对比。</span></li><li><b>准确性易被单点击穿。</b>光线、角度、滤镜都会影响结果。一次明显误判，用户会否定整个平台，而这个否定发生在最高点，损失最大。</li><li><b>缺少“分享给家人”的体验。</b><span class="pv ok">数据支持</span>用户看完报告的第一反应就是转给家人朋友看，但只能截图——截图带不走解读、带不走“再测一次”的入口，被分享的人也无法顺着这条线索完成自己的舌诊。最有传播力的时刻，产品是缺席的。<span class="pdata "><b>数据</b>报告分享 528 条；小程序邀请 2,525 条，对比注册用户 18,262 人、企微好友 54.99 万——分享与邀请没有形成可归因的传播链路。</span></li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>把报告变成账号资产。</b>登录即存档，形成“我的舌象档案”。这是所有后续功能的地基——没有纵向数据，就不可能有陪伴。</li>
+              <li><b>把“再测一次”变成钩子。</b>报告末尾给“建议 4 周后复拍，看变化趋势”——这比“加微信领详细方案”更自然，也更长期。</li>
+              <li><b>把“分享给家人”做成产品能力。</b>报告支持一键分享（脱敏后的图文卡片），亲友点开后不只是看，而是被邀请“也测一下自己的舌象”——分享即拉新，且关系可追踪。</li>
+              <li><b>低置信度主动兜底。</b>拍摄质量差/结果矛盾时，直接提示重拍或建议人工，而不是硬给一个结论。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong>报告的<span style="color:var(--alert)">结构化存储与个体纵向对比</span>是目前最大的技术空白。现有报告是“渲染即弃”的，没有沉淀为可比对的数据结构（部位、特征、证型、程度分）。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 3 ===== -->
+    <div class="stage s-mid">
+      <div class="stage-head">
+        <span class="stage-idx">3</span>
+        <span class="stage-title">建立连接：加医生企微，等待第一条消息</span>
+        <span class="stage-tag">关系分水岭</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">想知道加的这个人是医生还是销售、能帮我做什么、会不会一直推销。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">扫码 → 基本立即添加成功 → 收到欢迎语（附资质背书，并要求重新发舌象）→ 被问一串基础问题 → 添加当时没人承接，消息迟迟没人回 → 部分人开始回复，部分人静默。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">企微好友申请、自动欢迎语、资质背书卡片、医生名片、首轮对话。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">期待中带戒备。此刻用户刚被报告打动，意愿是峰值附近——但这个窗口只有几十分钟，一次“再发一遍舌象”或一次没人回应，就足以让热度归零。</div></div>
+
+        <div class="quote">加了之后又让我发一遍舌头照片，我都不知道你是谁。你是医生吗？还是卖药的？</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>通过舌诊进来的用户，首条消息被要求重新发一遍舌象。</b><span class="pv ok">数据支持</span>欢迎语不是“您好，请问有什么可以帮您”，而是要求用户再发一次舌象照片——可用户添加前刚做完舌诊，系统里明明有他的报告。这等于告诉用户“你刚才做的那份不算数、我们没存也没看”。<span class="pdata "><b>数据</b>466 条在用欢迎语中 417 条（89.5%）要求用户发照片/舌面，12 月新增 23 条里仍有 19 条；样本原文要求“发 2 张照片：舌面 + 舌底”。</span></li><li><b>资质背书给了，但用户信任有限。</b>首次欢迎语和用户问询时其实都会给平台资质、医生背书，但信息是单向灌输、缺少可验证的凭据，用户对医疗广告天然戒备，看过了也未必信——背书不等于信任。</li><li><b>添加当时没有医助承接，后续再沟通就很难。</b><span class="pv ok">数据支持</span>好友基本都能立即添加成功，但医助被大量用户同时添加时，用户发来消息常常没人回应——刚被打动的那点热度在沉默里凉掉，之后再开口，用户已经把“医生”重新归类为“又一个营销号”。<span class="pdata "><b>数据</b>30 个新好友抽样：1/30 在 72 小时内没有任何消息；14 个有对话样本中，4 个 >30 分钟、2 个 >6 小时才回（中位 5 分钟）；NEW_PATIENT_FOLLOW_UP 逾期待办 23,586 条。</span></li><li><b>有些渠道带着明确主诉进来，医助没有顺势问询，而是“请问有什么需要帮助”。</b>用户的主诉在渠道里已经写得明明白白，医助却没有顺着主诉往下问，而是从“请问有什么需要帮助”重新开口——用户要把已经说过的话再说一遍，明确的主诉被晾在一边。</li><li><b>流失情形｜加粉建档</b><span class="pv ops">运营侧反馈</span>不开口｜只回嗯/好｜一上来问价｜不需要｜秒删</li><li><b>流失情形｜破冰建联</b><span class="pv ops">运营侧反馈</span>不上传舌象、不会拍｜不提供主诉｜上传后删除</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>首条消息就交付价值。</b>“我看到你刚测的舌象偏湿热，主要集中在脾胃区。这三件事今天就能做……”——直接引用他的报告，先给判断，再要信息，不再让他重发舌象。这一条改动可能比任何话术优化都有效。</li>
+              <li><b>一句话说清身份与边界，并给出可验证的凭据。</b>“我是XX，执业中医师，负责帮你判断要不要用药；我不会给你推销保健品。”明确“不做什么”，比强调“能做什么”更能降防御；资质附执业编号与查询入口，把“自证”变成“可查”。</li>
+              <li><b>报告摘要自动带入问诊。</b>用户答过的问题不再问第二遍——这既省 30% 对话轮次，也是“你记得我”的最强信号。</li>
+              <li><b>让“添加当时就有人接住”变成确定性。</b>医助的在线状态与待办队列可见，忙时由 AI 先接住（确认收到 + 给出临时建议 + 告知医生预计回复时间），高峰自动分流——不让用户在最该被接住的时刻掉进真空。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">报告系统与企微会话打通</span>（把报告 ID 与会话绑定，让首触、问诊、随访读到同一份档案）、<span style="color:var(--alert)">资质背书的可验证呈现</span>，以及<span style="color:var(--alert)">医助接诊容量管理</span>（忙时分流、首响时限、AI 先接住）。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 4 ===== -->
+    <div class="stage s-low">
+      <div class="stage-head">
+        <span class="stage-idx">4</span>
+        <span class="stage-title">问诊澄清：30–40 轮对话，跨越 5 小时</span>
+        <span class="stage-tag">全链路最低谷 · 流失主战场</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">被理解、被认真对待，尽快知道“我这情况该怎么弄”。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">回答中医十问（睡眠、情绪、饮食、二便、寒热、月经、出汗、口渴、体力、既往史）→ 中途放下手机去忙 → 几小时后回来继续 → 忘记说到哪 → 部分人再也没回来。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">企微一对一对话（纯文本与图片，<b>不支持语音/视频问诊</b>）。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">烦躁、疲惫、隐私不适，还有一种“我说不清、你也问不到点上”的无力感。这是全链路情绪最低点，也是 90% 沉默的主要发生地。</div></div>
+
+        <div class="quote">怎么还要问？我问到第几个问题了？算了，我先忙，回头再说……（然后就没有回头了）</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>用“聊天”承载“表单”。</b><span class="pv part">数据部分支持</span>30–40 轮的信息采集本质是一份结构化问卷，用对话做，效率极低且必然断裂。用户不知道进度，也就没有完成动机。<span class="pdata part"><b>数据</b>开口用户 3 天内单侧中位 19 条、最高 42 条；43% 新好友 3 天一条不发；对话轮次无结构化埋点，无法精确统计“30–40 轮”。</span></li><li><b>时间被拉长到 5 小时，热度归零。</b><span class="pv ok">数据支持</span>异步对话的每一分钟都在流失意愿。用户从“想解决”变成“改天再说”，而“改天”约等于永不。<span class="pdata "><b>数据</b>加微 → 首单：≤5 小时 45.8%、5–24 小时 29.4%、>24 小时 24.8%——54.2% 的付费发生在加微 5 小时之后。</span></li><li><b>很多用户没有明确主诉。</b>用户说不清“到底哪里最难受”，或一口气报出五六个症状，十问只能从头到尾平铺直叙地过一遍——问诊无法有的放矢，用户也觉得“问的都不是我最想解决的”。</li><li><b>流失情形｜问诊采集</b><span class="pv ops">运营侧反馈</span>填一半｜缺资料｜不愿传检查单｜嫌麻烦｜医生没接诊｜不信</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>把 30–40 轮压成“一次填完 + 医生看摘要”。</b>结构化问诊表（分区块、可保存草稿、10 分钟内可完成），AI 预问诊自动补全 + 追问关键项，医生只读“差异项与风险项”。这一步能同时改善体验和人力效率。</li>
+              <li><b>先定主诉，再展开十问。</b>进入问诊先让用户从高频症状中选 1–2 个“最困扰我的”，问诊围绕主诉动态裁剪、只问相关项，并先给一句“我会重点帮你解决 X”——有的放矢，也减少无效轮次。</li>
+              <li><b>把语音/视频做成补充通道。</b>语音消息自动转写并回填结构化字段，降低打字门槛；对高龄、复杂或反复说不清的用户开放预约制视频问诊（限量，可作会员权益或增值服务）。</li>
+              <li><b>进度可见。</b>“还有 3 个问题就能给出方案”——完成动机来自可见的终点。</li>
+              <li><b>异步但不掉线。</b>填一半可保存，24 小时内继续；系统在 2 小时未完成时发一条“要不要我帮你把剩下的简化一下”。</li>
+              <li><b>隐私分级。</b>敏感问题（月经、二便、情绪）用结构化选项代替自由描述，降低羞耻成本。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">结构化问诊表单 + AI 预问诊 + 主诉锚点 + 进度管理 + 档案自动汇总</span>，这是整套产品里投入产出比最高的一块——它同时解决体验、人力、数据三个问题；<span style="color:var(--alert)">语音转写与视频问诊</span>则是降低表达门槛的必要补充。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 5 ===== -->
+    <div class="stage s-low">
+      <div class="stage-head">
+        <span class="stage-idx">5</span>
+        <span class="stage-title">决策与支付：看到方案和价格，然后犹豫</span>
+        <span class="stage-tag">高流失 · 高客单压力</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">判断“值不值、要不要现在买、会不会白花钱”。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">看处方/方案 → 收到明确报价 → 问“要吃多久”“有没有副作用”“能不能便宜点” → 去问家人/查资料 → 部分人回来仔细问，部分人关闭对话——已开方报价但没有生成订单，原因没有被记录。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">企微消息、处方图、方案报价、支付链接/二维码。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">犹豫、价格敏感、怕无效、怕麻烦（煎药/口感/忌口）。大额支付前的典型紧张，且手里没有一份可以带走的凭据。</div></div>
+
+        <div class="quote">一千多块，要喝一个月，还不知道有没有用。我先想想吧。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>已开方报价但没有生成订单，流失 32.9%。</b>近 90 天 42,518 张处方，14,005 张（32.9%）没有生成订单就关闭。价格贵、想再想想、已经在别处拿了药，全都混在这三成里——系统没有“关闭原因”字段，也没有报价话术日志，价格是不是主因目前无法归因，更谈不上针对性改进。（而一旦生成订单，27,699 张里 27,552 张完成支付，98.2% 在 5 分钟内付款：支付链路不是瓶颈。）</li><li><b>只有“买”和“不买”两个选项。</b><span class="pv part">数据部分支持</span>用户想“先轻一点试试”，但没有小规格、短疗程、体验装——只能全有或全无，于是选择“无”。<span class="pdata part"><b>数据</b>7 天处方占 71.1%、中位 327 元，短疗程本身存在；但 <200 元处方仅 57 单（0.2%）、<100 元仅 2 单，低价体验型 SKU 确实缺失。</span></li><li><b>病历在系统里，但用户手里没有；缺的是“可带走的档案”和“疗程后的下次约定”。</b>后端已有 44,444 条结构化病历，付费用户 53.4% 下过 ≥2 单、84.7% 复购间隔 ≤30 天——回来的人并不少。但 46.6% 只下过一单，90 天沉默后只有 8.3% 回归：用户端看不到、也带不走自己的病历摘要、辨证与疗程记录，疗程结束也没有“下次什么时候复诊”的约定，每一次复购仍要靠医助重新发起。</li><li><b>流失情形｜异议决策</b><span class="pv ops">运营侧反馈</span>贵｜不信｜怕没效｜怕副作用｜不急｜家人｜比价｜明确拒绝｜沉默</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>给梯度，不给二选一。</b>体验型（代茶饮/贴敷/7 天小方）→ 标准疗程（2–4 周）→ 深度调理（膏方/3 个月）。降低首次决策门槛，同时把报价拆开讲清楚（药、煎配、随访、复诊调方），让用户知道钱花在哪，也保留高客单路径。</li>
+              <li><b>用同类人群数据降低不确定。</b>“和你情况相近的 100 位用户中，78 位在 14 天内睡眠有改善”——这是把“效果”从承诺变成参考。</li>
+              <li><b>把病历做成可带走的档案，并在疗程结束时约定下次节点。</b>问诊结束自动生成一份结构化病历摘要（主诉、辨证、治法、处方、疗程与报价明细），用户可随时查看、转发家人；疗程结束时明确“下次什么时候复诊”，到期由档案触发提醒，让复购由用户自己触发、而不是靠医助重新发起。</li>
+              <li><b>把“无效怎么办”前置。</b>明确“7 天内不适可复诊调方/退款”，比“保证有效”更可信，也更能促成决策。</li>
+              <li><b>给“为什么没下单”补上记录。</b>已报价未下单时增加一个必填的关闭原因（价格 / 想再想想 / 已在别处拿药 / 其他）+ 报价话术日志——否则“价格是不是主因”永远只能靠猜；有了这两个字段，才能验证价格异议到底占多大、话术在哪一步失效。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">产品分层与小规格 SKU</span>、<span style="color:var(--alert)">用户端可查看/可带走的病历档案</span>、<span style="color:var(--alert)">报价单关闭原因与话术日志埋点</span>，以及<span style="color:var(--alert)">效果基线数据</span>（需要从历史订单中回溯“相似人群—疗程—改善率”）。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 6 ===== -->
+    <div class="stage s-mid">
+      <div class="stage-head">
+        <span class="stage-idx">6</span>
+        <span class="stage-title">履约用药：收药、第一口、前 7 天</span>
+        <span class="stage-tag">留存生死线</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">顺利拿到药、知道怎么喝、出现反应时有人能问。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">查物流 → 收药 → 看说明 → 第一口（口感冲击）→ 出现腹胀/腹泻/上火等反应 → 拍照问医生或直接停药。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">物流通知、药品包装与说明书、企微咨询、代煎配送信息。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">期待转为焦虑。前 3 天最脆弱——任何不适都会归因为“药有问题”。</div></div>
+
+        <div class="quote">喝完有点拉肚子，是不是不适合我？要不要停？问医生又怕麻烦人家。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>履约跟进靠医助的个人长文本：存在，但不可管理、不可复用。</b>抽 100 笔付费订单（12-01~12-08），7 天内 98/100 都有企微消息（2 单无）、均值 22.3 条（中位 15 条）、首条中位 1.9 分钟、84/100 提到用药/忌口/复诊——跟进并不是没有；其中 20 单用户明确报不适，医助消息均值 48 条，全靠 1v1 聊天接住。但内容全部散落在聊天记录里：61 单靠 ≥120 字长文本，成段“服用方法/服药忌口/服药反应”模板只有 27 单；靠个人自觉，换一位医助就接不上，也没法沉淀成可执行、可检查的标准动作。</li><li><b>缺置顶的“怎么喝”说明卡，也缺按疗程节奏的提醒与打卡。</b><span class="pv part">数据部分支持</span>几点喝、喝多少、饭前还是饭后、忌口什么、代煎袋怎么保存——这些只印在说明书和药袋上，用户看完就忘；没有每日提醒和打卡，医助也不知道用户到底有没有按时喝。<span class="pdata part"><b>数据</b>100 单抽样中 61 单有 ≥120 字长文本医嘱，但成段“服用方法/服药忌口/服药反应”模板仅 27 单；提醒词（记得/按时）靠人工 44 单、打卡/签到类词仅 1 单；无提醒/打卡任务表，无置顶说明卡。</span></li><li><b>缺用药反馈的收集闭环，系统里的结构化反馈记录为 0 条。</b><span class="pv ok">数据支持</span>出现腹胀、腹泻、上火、口感难咽等反应时，用户不知道这算不算正常、要不要停；常见反应没有知识库可查，问医生又不一定有人回，等不到答复往往就自行停药——反应没被记录，既无法及时干预，也无从复盘。<span class="pdata "><b>数据</b>wx_cp_feedback_log 全量 0 条；100 单中 20 单用户提到腹胀/腹泻/上火/失眠/停药等不适，全部只在聊天里，这 20 单医助消息均值 48.0 条（整体 22.3 条的 2.1 倍）。</span></li><li><b>订单详情里看不到物流信息。</b>下单后想看药到哪了，订单详情页却查不到具体物流轨迹——合作物流商（如顺丰）没有提供物流信息回传，用户只能反复问医助“发货了吗、到哪了”，医助也只能再去查，双方都多一道重复确认。</li><li><b>流失情形｜履约服药</b><span class="pv ops">运营侧反馈</span>地址不全｜物流异常｜没开始｜不会吃｜漏服｜不适｜想停药｜投诉/退款｜疗程末未续</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>把已经在做的医助跟进，变成系统的标准动作：Day 1 / 3 / 7 主动关怀，签收即触发。</b>物流签收是现成的触发点，不再依赖医助个人记得：“今天是第 3 天，常见会有轻微腹胀，属于正常调整反应，多喝温水即可；如果超过 3 天没缓解，告诉我。”——同样的话术统一成模板，谁接手都能复用（100 单抽样里成段说明模板仅覆盖 27%，其余靠自由发挥）。</li>
+              <li><b>用药提醒 + 用药打卡。</b>按医嘱生成每日提醒；打卡不只是提醒，更是数据——它是后续“效果归因”和“医生复诊判断”的原始依据。</li>
+              <li><b>一张随时可查的“用药说明”卡片。</b>把用法用量、服药时间、忌口、保存方式做成置顶卡片，第一口之前必看，之后随问随到，替代翻聊天记录找说明书。</li>
+              <li><b>用药反馈有入口，常见反应自助 + 一键转医生。</b>“我现在有点腹胀/上火/睡不着”点选后先给知识库解释与处理建议，再一键带上症状记录转给医生——降低医生重复劳动，也不牺牲安全感。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">把医助个人长文本 SOP 化的随访模板与任务引擎、用药提醒与打卡、置顶用药说明卡片、结构化用药反馈通道、反应知识库</span>。这几项是“疗程”这个概念能落地的前提。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 7 ===== -->
+    <div class="stage s-high">
+      <div class="stage-head">
+        <span class="stage-idx">7</span>
+        <span class="stage-title">疗程与效果：吃药两周，我到底有没有变好</span>
+        <span class="stage-tag">复购与口碑的源头</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">判断有没有效果；如果没有，要不要继续；如果有，怎么巩固。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">凭感觉判断（“好像睡得沉了一点，但也可能是最近不忙”）→ 主动问医生 → 被要求“继续吃” → 半信半疑 → 疗程结束。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">企微随访、复诊提醒、舌象复拍（目前基本没有）。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">波动。有改善则信任建立；无感则怀疑“是不是白花钱”。而这个判断高度依赖“记忆”——人记不住两周前的自己。</div></div>
+
+        <div class="quote">好像好一点，又好像没有。我哪记得一个月前什么样。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>没有基线，就无法感知变化。</b><span class="pv ok">数据支持</span>症状改善是渐进的，人对渐进变化几乎无感。没有“疗前 vs 疗后”的对照，效果等于不存在。<span class="pdata "><b>数据</b>付费后 14–60 天复拍率 27.1%（4,216 / 15,572）——约 73% 的付费用户没有复测影像，疗前疗后无基线。</span></li><li><b>效果判断完全外包给用户的主观记忆。</b>这是最不可靠的评估方式，也是“复购率上不去”的隐性原因。</li><li><b>医生没有“证据”说服用户继续。</b><span class="pv part">数据部分支持</span>只能说“再吃一个疗程巩固”，缺乏可视化的支撑。<span class="pdata part"><b>数据</b>复拍仅 27.1%、无量表小结；但复购 53.4%（≥2 单）、84.7% 间隔 ≤30 天，说明靠话术与疗程节奏仍能续方。</span></li><li><b>流失情形｜复诊调方</b><span class="pv ops">运营侧反馈</span>不拍舌/不填症状｜觉得好了｜没效果｜不适</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>舌象复拍 + 症状量表，做“变化可视化”。</b>这是整套产品最有说服力的功能：把“好像好一点”变成“舌苔厚度下降、齿痕减少、睡眠评分从 4 到 7”。CGM 的实证是，把趋势图给患者自己看，自我管理参与度提升 45%。</li>
+              <li><b>定期“疗程小结”。</b>每 2 周生成一份小结，用三句话说清“变化、原因、下一步”。这份小结同时是复购的最强理由。</li>
+              <li><b>把改善变成可分享的内容。</b>用户愿意晒“我的舌象 30 天变化”——这是最真实的口碑素材，成本为零。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">复拍提醒 + 症状量表 + 趋势图 + 小结生成</span>。这是产品差异化的核心，也是竞品普遍缺失的一环。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 8 ===== -->
+    <div class="stage s-mid">
+      <div class="stage-head">
+        <span class="stage-idx">8</span>
+        <span class="stage-title">复诊 · 转介绍：效果出来了，关系却没接住</span>
+        <span class="stage-tag">复购与口碑的真正入口</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">确认“接下来还要不要吃、怎么巩固”；觉得好，愿意把医生推荐给身边同样有困扰的人。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">疗程结束 → 等医助来问 → 有时主动反馈“好多了” → 被问“要不要再开一个疗程” → 忙起来没回 → 想推荐给家人朋友 → 发微信名片、拉群、截图，全部留在聊天记录里。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">企微复诊消息、疗程小结、复诊开方链接、医生名片、微信好友推荐。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">温和而犹豫。效果好的想继续、也愿意推荐；但跟进一慢、承接一缺，“再想想”就成了默认结局。</div></div>
+
+        <div class="quote">确实好多了，我同事也有这毛病，想推荐给他。就是不知道医生还记不记得我上次的情况。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>医助的跟进几乎都集中在初诊，复诊跟进不及时。</b><span class="pv part">数据部分支持</span>初诊是转化关键，人力自然压在那边；到了该复诊的节点没人按时跟，等想起来再问，用户的感受已经淡了，复诊意愿也凉了。（100 单抽样：初诊 47 单 7 天医助消息均值 29.0 条，复诊 53 单仅 16.3 条。）<span class="pdata part"><b>数据</b>初诊 47 单 7 天医助消息均值 29.0 条 vs 复诊 53 单 16.3 条（人力偏初诊的旁证）；医助逾期待办 92,193 条；付费用户续方活跃（84.7% ≤30 天），未出现“复诊断层”；“复诊是否按时”无节点打点。</span></li><li><b>转介绍依旧发生在微信私域里，档案沉淀不下来。</b><span class="pv ok">数据支持</span>用户觉得好、想介绍亲朋好友，但只能发微信名片、拉群或截图：新用户从零开始，推荐关系无从记录、无从回馈，被推荐人的档案也留不在平台。<span class="pdata "><b>数据</b>54.99 万企微好友中 introducer（推荐人）非空 0 人；小程序邀请 2,525 条、分享 528 条；无推荐关系与归因字段。</span></li><li><b>流失情形｜复诊调方</b><span class="pv ops">运营侧反馈</span>到期未复诊｜逾期｜复诊开方未付｜想换医生</li><li><b>流失情形｜复购疗程</b><span class="pv ops">运营侧反馈</span>疗程结束未续｜复诊后不续｜忘记｜贵/比价｜丸剂卡未用｜60天+未复购</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>复诊由档案触发，不靠人记得。</b>疗程结束即生成“复诊节点”（如 2 周后、换季、症状易复发期），到点系统自动把疗程小结 + 舌象对比推给用户和医助，医助只需确认调方。</li>
+              <li><b>把“现在不想”也接住。</b>给用户三个明确选项：现在复诊 / N 周后再提醒我 / 转入低频维护。选“以后”的人进入自动唤醒队列，不再靠人工追单。</li>
+              <li><b>转介绍做成“带着档案一起去”。</b>生成可分享的医生名片 + 疗程小结（脱敏可选），亲友通过链接完成自己的舌诊，档案自动关联推荐人；推荐关系与回馈沉淀回平台，而不是留在微信聊天记录里。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">复诊节点与疗程状态机、随访任务自动触发、一键复诊开方、分享链接的档案关联（推荐关系绑定）</span>。注意分享内容需脱敏、不涉及疗效承诺。</div>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 9 ===== -->
+    <div class="stage s-low">
+      <div class="stage-head">
+        <span class="stage-idx">9</span>
+        <span class="stage-title">结束 · 沉默 · 唤醒：30 万人的主战场</span>
+        <span class="stage-tag">价值漏损最大处</span>
+      </div>
+      <div class="stage-body">
+        <div class="mono-row"><div class="k">用户目标</div><div class="v">（好了）不需要了；（没好）不好意思说，或不想再花钱；（不确定）先放着。</div></div>
+        <div class="mono-row"><div class="k">典型行为</div><div class="v">停药 → 不再主动联系 → 收到节日问候/活动推送 → 已读不回或直接屏蔽 → 逐渐沉底。</div></div>
+        <div class="mono-row"><div class="k">关键触点</div><div class="v">群发消息、朋友圈、节日问候、活动通知。</div></div>
+        <div class="mono-row"><div class="k">情绪状态</div><div class="v">淡漠。不是反感，是“这跟我没关系”。现有唤醒方式（健康关心、活动提醒、节日问候）效果一般，根本原因是：<b>这些内容不是“为他做的”，是“为我们的 KPI 做的”。</b></div></div>
+
+        <div class="quote">又发活动了。上次那个医生其实还行，但我也没什么事，就不回了。</div>
+
+        <div class="two-col">
+          <div>
+            <div class="col-t pain">结构性痛点</div>
+            <ul class="pain-list"><li><b>没有“毕业”仪式，也没有“下次约定”。</b><span class="pv ok">数据支持</span>疗程结束就是关系归零。用户不知道自己处于什么阶段、什么时候该回来——于是永远不回来。<span class="pdata "><b>数据</b>539,232 位客户中 contact_next_time（下次联系时间）非空仅 2 人（0.0004%）；无复诊节点表/字段。</span></li><li><b>唤醒内容与用户无关。</b><span class="pv part">数据部分支持</span>群发式健康知识和活动，对 30 万个不同的人说同一句话，等于对谁都没说。<span class="pdata part"><b>数据</b>80 场唤醒活动、目标 103,583 人；成功发送 50,705、失败 51,516；无阅读/回复/转化回填，“是否相关”无法评估。</span></li><li><b>沉默用户没有分层。</b><span class="pv part">数据部分支持</span>“高意向未付费”“疗程中断”“已愈需维护”“长期无响应”被混在一个池子里，用同一套策略，结果全都不起作用。<span class="pdata part"><b>数据</b>6 个分层标签均为 2026-07-24 一次性生成（轻度/中度/深度/未支付/已支付/已删除），覆盖 34.1 万，5 个月未更新——静态消费分层，不是动态沉默分层。</span></li><li><b>流失情形｜沉睡召回</b><span class="pv ops">运营侧反馈</span>7–14天｜15–30天｜30–60天｜60天+｜已删除｜退款/投诉后｜换季唤醒｜转介绍</li></ul>
+
+          </div>
+          <div>
+            <div class="col-t opp">机会点</div>
+            <ul class="opp-list">
+              <li><b>用“他的数据”唤醒，而不是“我们的活动”。</b>“你的舌象上次是湿热偏重，现在换季了，建议再看一次，我帮你留了个位置。”——这是服务，不是营销，打开率量级不同。</li>
+              <li><b>设“疗程终点”与“下次节点”。</b>结束时明确告知：你现在处于巩固期，建议 3 个月后复查；同时降频转入“低强度维护”（换季提醒、体质饮食、节气建议），保持关系不断线。</li>
+              <li><b>四层分层运营。</b>见下表——不同层用完全不同的目标、内容与频次。</li>
+              <li><b>把“复发”做成产品能力。</b>用户可一键“我最近又不舒服了”，直接带回医生，无需重新走一遍 30 轮问诊（档案还在）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 style="margin-top:26px">沉默用户分层运营策略</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>分层</th><th>识别信号</th><th>运营目标</th><th>核心动作</th><th>频次</th></tr></thead>
+            <tbody>
+              <tr><td><b>高意向未付费</b></td><td>完成问诊但未下单；或反复查看报告</td><td>降低决策门槛</td><td>推体验型小规格；给同类人群效果数据；明确无效退款</td><td>每周 1 次，最多 4 次</td></tr>
+              <tr><td><b>疗程中断</b></td><td>用药打卡中断 ≥3 天；疗程未完成</td><td>挽回疗程</td><td>先问“是不是有反应不舒服”，再谈继续；医生本人出面</td><td>中断后 24h 内 1 次</td></tr>
+              <tr><td><b>已愈需维护</b></td><td>疗程正常结束、症状改善</td><td>维持关系、防复发</td><td>换季/节气提醒；舌象复查提醒；体质饮食内容</td><td>每月 1 次</td></tr>
+              <tr><td><b>长期沉默</b></td><td>≥90 天无任何互动</td><td>低成本触达、等待时机</td><td>只发“他的数据”相关内容或年度健康回顾；不推活动</td><td>每季度 1 次</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gap-box"><strong>能力缺口：</strong><span style="color:var(--alert)">用户分层标签 + 自动化旅程引擎 + 疗程生命周期状态机</span>。现有 CRM 有标签体系规划，但缺少“疗程阶段”这个维度——它比“消费金额”更能预测下一步行为。</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="lab">JOURNEY INSIGHT</div>
+      <p>把 9 个阶段连起来看，问题的形状就清楚了：<span>我们在“报告生成”这个唯一的高点之后，立刻把用户推进了一条 5 小时、30 多轮的窄路</span>。走完的人付费，走不完的人沉默。而就算走完了、效果也不错，“复诊·转介绍”这一站又因为跟进不及时、转介绍无处沉淀，把复购和口碑漏回了微信聊天记录里。沉默的人并非没有需求——他们只是<b>没有被允许在“还不确定要不要吃药”的状态下继续和我们待在一起，也没有一个地方能把自己的变化和信任存下来</b>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二、商业模式与定位 ================= -->
+<section id="model" style="background:#F6F4EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>商业模式画布与产品定位</h2></div>
+    <p class="sec-sub">画布的价值不在把九个格子填满，而在逼自己回答三个问题：谁真正付钱、他为什么持续付、我们凭什么守得住。填完之后你会发现，现有模式里有一个明显的空洞，而产品定位正好长在那个空洞上。</p>
+
+    <h3>2.1 商业模式画布</h3>
+    <p class="canvas-legend"><i></i> 橙色标记为相对现状的<strong>增量要素</strong>——也是这次产品要新建的能力，其余为已有基础。</p>
+
+    <div class="canvas">
+      <div class="cv kp">
+        <h5>重要合作 KP</h5>
+        <ul>
+          <li>药材供应商 / 代煎中心</li>
+          <li>流量渠道：百度、腾讯、抖音</li>
+          <li>保险公司（健康险权益合作）<span style="color:var(--warm)">·</span></li>
+          <li>合规与法务、支付、物流</li>
+          <li class="tag-new">远期：药企患者管理合作</li>
+        </ul>
+      </div>
+
+      <div class="cv ka">
+        <h5>关键业务 KA</h5>
+        <ul>
+          <li>内容与免费工具获客</li>
+          <li class="tag-new"><b>健康档案的结构化沉淀</b>（最关键）</li>
+          <li class="tag-new">分层运营与自动化旅程</li>
+          <li>医患撮合与服务交付</li>
+          <li>履约：开方、代煎、配送、随访</li>
+        </ul>
+      </div>
+
+      <div class="cv vp">
+        <h5>价值主张 VP</h5>
+        <ul>
+          <li><b>对用户：</b>不花钱也能用的中医健康档案，看得见的变化，关键时刻有人接</li>
+          <li><b>对医生：</b>患者是可管理的资产，而不是几十条聊天记录</li>
+          <li><b>对平台：</b>30 万人从“名单”变成可运营的“档案库”</li>
+        </ul>
+        <div class="note">三层价值主张的完整展开见 2.2 —— 这是整份分析的重心。</div>
+      </div>
+
+      <div class="cv cr">
+        <h5>客户关系 CR</h5>
+        <ul>
+          <li>现状：销售型一对一，重人力、不可扩展</li>
+          <li class="tag-new">目标：AI 陪伴为主 + 医生兜底 + 自助服务</li>
+          <li>关系逻辑从“促成这一单”转向“陪这一程”</li>
+        </ul>
+      </div>
+
+      <div class="cv cs">
+        <h5>客户细分 CS</h5>
+        <ul>
+          <li><b>付费决策人</b>：30 万中有明确症状、有支付能力、愿意用药的约 10%</li>
+          <li><b>价值蓄水池</b>：其余 90%，其中“高意向但未行动”是核心资产</li>
+          <li><b>医生（内部客户）</b>：产能是当前最大瓶颈，产品必须先服务他</li>
+          <li class="tag-new"><b>远期 B 端</b>：药企、险企的健康服务采购</li>
+        </ul>
+      </div>
+
+      <div class="cv kr">
+        <h5>核心资源 KR</h5>
+        <ul>
+          <li><b>舌诊 AI + 舌象纵向数据库</b>（独家，随使用增值）</li>
+          <li>30 万企微私域与已建立的关系</li>
+          <li>医生池 + 平台资质（互联网医院 / 中医诊所）</li>
+          <li>药材供应链与代煎能力</li>
+        </ul>
+      </div>
+
+      <div class="cv ch">
+        <h5>渠道 CH</h5>
+        <ul>
+          <li>企微（存量主阵地）</li>
+          <li>小程序 / H5（工具与档案载体）</li>
+          <li>公众号 / 视频号（内容获客与再触达）</li>
+          <li>搜索 / 信息流 / 短视频（付费获客主力）</li>
+          <li class="tag-new">保险 / 异业（低成本、高信任的流量）</li>
+        </ul>
+      </div>
+
+      <div class="cv cost">
+        <h5>成本结构 C$</h5>
+        <ul>
+          <li>研发（AI / 产品 / 数据）——固定成本，前期重</li>
+          <li><b>医助人力 —— 最大变动成本，且最大部分消耗在“等待与重复确认”上</b></li>
+          <li>医生分成 —— 随单变动</li>
+          <li>获客成本 —— 随渠道政策波动</li>
+          <li>履约（药材 / 代煎 / 物流）、合规成本</li>
+        </ul>
+      </div>
+
+      <div class="cv rev">
+        <h5>收入来源 R$</h5>
+        <ul>
+          <li><b>处方与药品</b>（现有主力）</li>
+          <li class="tag-new"><b>调理疗程包 / 预付疗程</b>（对标誉研堂：复购 81.1%，年就诊 16–17 次）</li>
+          <li class="tag-new"><b>会员制健康管理年费</b>（对标固生堂：会员消费力为非会员 2.1 倍）</li>
+          <li class="tag-new">药食同源 / 养生消费品（对标甘之颐）</li>
+          <li class="tag-new">服务型收入：报告解读、体质测评</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="insight" style="margin-top:32px">
+      <div class="lab">CANVAS FINDING</div>
+      <p>画布上真正刺眼的不是缺项，而是<span>成本结构里“医助人力”和收入来源里“单次处方”之间的错配</span>：我们用最贵、最不可扩展的人力，去交付一个只发生一次的交易。而整个画布上唯一能同时降低这项成本、又打开新收入的东西，是<b>一份结构化的、可复用的患者档案</b>。</p>
+    </div>
+
+    <h3>2.2 价值主张展开</h3>
+    <p>价值主张必须分层说，因为“用户”“医生”“平台”三方的诉求不但不同，甚至互相冲突——用户希望不花钱、少打扰，医生希望少干活、多确定性，平台希望多转化。好的产品设计，是找到一个三方都获益的动作。这个动作就是：<strong>让档案变厚</strong>。</p>
+
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="layer">LAYER 01</div>
+        <h4>对用户</h4>
+        <div class="who">30 万沉默用户 + 已付费患者</div>
+        <ol>
+          <li><b>不花钱也能用的“我的中医档案”</b><span>对应“不想吃药 / 还没决定”的状态。零成本持续使用，想用药时一键接上能开方的医生。竞品都必须先问诊付费才能进入，这是我们的结构性差异。</span></li>
+          <li><b>看得见的变化</b><span>把“好像好一点”变成“舌苔厚度下降、齿痕减少、睡眠评分 4→7”。人对渐进变化几乎无感，可视化是效果唯一的证据。</span></li>
+          <li><b>关键时刻有人接</b><span>AI 7×24 首答 + 医生兜底 + 清晰的分诊边界。AI 不替代医生，它负责判断“这件事该不该找医生”。</span></li>
+          <li><b>不用重复说一遍</b><span>档案随人走。换医生、隔半年回来、复发再问，都不用从头讲。这是“被记住”的最强信号。</span></li>
+        </ol>
+      </div>
+
+      <div class="vp-card">
+        <div class="layer">LAYER 02</div>
+        <h4>对医生</h4>
+        <div class="who">签约医生（当前产能瓶颈）</div>
+        <ol>
+          <li><b>患者是资产，不是聊天记录</b><span>300 个患者在一张表里，带证型、阶段、最近变化、依从性。而不是在 300 个对话框里翻找。</span></li>
+          <li><b>今天该管谁，系统告诉我</b><span>按“症状恶化 / 该复诊 / 疗程中断 / 高意向待接”排序。医生最稀缺的不是时间，是注意力分配。</span></li>
+          <li><b>复诊不用重问</b><span>结构化疗程小结直接可读，医生只看差异项。把 30–40 轮压缩到 10 轮以内。</span></li>
+          <li><b>我的判断被沉淀</b><span>常用方、加减习惯、话术被系统学习，形成个人风格的知识资产——而不是每次从零开始。</span></li>
+        </ol>
+      </div>
+
+      <div class="vp-card">
+        <div class="layer">LAYER 03</div>
+        <h4>对平台</h4>
+        <div class="who">商业可持续性</div>
+        <ol>
+          <li><b>30 万人从名单到档案库</b><span>沉默用户第一次有了“可运营的对象”——不是手机号，是带着舌象和症状时间序列的人。</span></li>
+          <li><b>收入从单次到周期</b><span>从“一次处方”扩展到“疗程 + 会员 + 复购 + 养生消费”。行业数据已经证明这条路成立（详见第三部分）。</span></li>
+          <li><b>数据壁垒</b><span>舌象纵向库越用越准、越难复制。这是唯一不会因为渠道政策变化而消失的资产。</span></li>
+          <li><b>人效可规模化</b><span>医生产能提升后，增长不再依赖“多招医生”。这是从项目制生意变成平台生意的分界线。</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>2.3 商业逻辑：一个靠“档案”转起来的飞轮</h3>
+    <p>这套模式能不能成立，取决于一个前提：<strong>用户愿意在“不花钱”的状态下反复打开它</strong>。而这个飞轮真正的<strong>发动机在用户侧</strong>：档案把用户“绑”住，才有可转化的人；医生侧的提效与转化只是<strong>放大器</strong>。顺序不能反——数据不绑定用户，医生再高效也没人可接。</p>
+
+    <div class="flywheel five">
+      <div class="fw usr">
+        <div class="n">STEP 01<span class="side">用户侧</span></div>
+        <div class="t">免费层养数据</div>
+        <div class="d">用户零成本使用舌象记录、趋势、体质解读，持续产生纵向数据</div>
+      </div>
+      <div class="fw usr">
+        <div class="n">STEP 02<span class="side">用户侧</span></div>
+        <div class="t">数据绑定用户</div>
+        <div class="d">档案里存的是“我的舌象、我的症状、我的疗程”，越用越厚、换不掉也带不走；为了看变化、看疗程小结，用户会自己回来</div>
+      </div>
+      <div class="fw usr">
+        <div class="n">STEP 03<span class="side">用户侧</span></div>
+        <div class="t">数据放大可转化的用户量</div>
+        <div class="d">有变化可看、有人记得他：观望者从“名单”变成有意向、愿意问愿意试；成交者看得见效果，愿意复购、愿意转介绍——可转化的用户基数被做大</div>
+      </div>
+      <div class="fw doc">
+        <div class="n">STEP 04<span class="side">医生侧</span></div>
+        <div class="t">提效换转化</div>
+        <div class="d">医生看结构化档案与变化摘要，问诊从 40 轮降到 10 轮；同样的产能接住更多已经蓄起来的用户</div>
+      </div>
+      <div class="fw">
+        <div class="n">STEP 05</div>
+        <div class="t">收入反哺免费层</div>
+        <div class="d">收入支撑更强的免费功能，继续扩大数据规模与使用频次</div>
+      </div>
+    </div>
+
+    <p style="font-size:13.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);padding:16px 20px;border-radius:3px;margin:0 0 16px">
+      <strong style="color:var(--brand)">为什么用户侧比医生侧更重要：</strong>医生侧提效是“把同样的人服务得更好”，天花板是现有产能；用户侧绑定是“让更多人愿意被服务、愿意留下来被转化”，天花板是 30 万私域用户——而且被绑定的人越多，医生侧每一次提效能撬动的转化量越大。没有 STEP 02–03，STEP 04 只是在一条漏水的管子里加压。
+    </p>
+
+    <p style="font-size:13.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--alert);padding:16px 20px;border-radius:3px">
+      <strong style="color:var(--alert)">飞轮的失效条件：</strong>如果免费层没有“用户愿意每月主动打开一次”的理由，档案就绑不住用户，飞轮在第一步就停住——后面四步全是空谈。因此首版功能的验收标准不是“功能齐全”，而是<strong>次月主动打开率</strong>。
+    </p>
+
+    <h3>2.4 产品定位：短期做私域里的承接工具，远期长成能自增长的应用</h3>
+
+    <div class="pos-stages">
+      <div class="ps now">
+        <div class="ps-tag">短期定位</div>
+        <div class="ps-h">承接现有私域场景用户，做医患沟通的承接工具<br>（诊前蓄水诊后陪伴）</div>
+        <div class="pos-line"><div class="pk">对于</div><div class="pv">已进入私域的场景用户——有意向但尚未成交、还在观察犹豫的观望者，以及已成交、需要长期陪伴的付费患者</div></div>
+        <div class="pos-line"><div class="pk">他们</div><div class="pv">反复被症状困扰，却缺少一个“不用花钱、不用立刻做决定”的持续观察与判断通道；或者吃了药说不清有没有效、疗程一结束就断了联系</div></div>
+        <div class="pos-line hi"><div class="pk">本产品是</div><div class="pv">私域医患沟通的承接工具能力——有意向未成交用户的诊前蓄水池 + 成交用户的诊后陪伴</div></div>
+        <div class="pos-line"><div class="pk">它提供</div><div class="pv">自我观察 → 变化追踪 → AI 解读 → 医生衔接 的连续服务，把一次性的报告变成可累积的档案</div></div>
+        <div class="pos-line"><div class="pk">不同于</div><div class="pv">甘草医生 / 小鹿中医 / 固生堂的“问诊—开方—履约”交易平台，也不同于蚂蚁阿福的泛健康问答助手</div></div>
+        <div class="pos-line"><div class="pk">优势在于</div><div class="pv">自有舌诊入口 + 独家舌象纵向数据 + 自有医生可开方，构成“观察—判断—干预”的完整闭环。竞品各自只占其中一环，我们天生占两环，缺的正是中间那一环</div></div>
+      </div>
+      <div class="ps far">
+        <div class="ps-tag">远期定位</div>
+        <div class="ps-h">应用可实现自增长</div>
+        <ul>
+          <li>当档案、内容与分享机制跑通，用户通过自然分享、口碑与搜索自己进来，不再依赖投放和私域人工推送</li>
+          <li>增长从“人推着产品走”变成“产品自己拉着人走”——获客成本与医助人力不再是天花板</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-family:var(--serif);font-size:19px;line-height:1.8;color:var(--brand);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:22px 0">
+      一句话：在私域里把“没成交的人养住、成交的人陪住”；别人卖“这一次的问诊”，我们经营“这个人的三年”。
+    </p>
+
+    <div class="is-not">
+      <div class="y">
+        <div class="h">这个产品是</div>
+        <ul>
+          <li><b>有意向但未成交用户的诊前蓄水池</b>——接住“想了解但还不想吃药”的人，而不是逼他立刻做决定</li>
+          <li><b>成交用户的诊后陪伴</b>——让疗程可感知、可坚持、可复盘</li>
+          <li><b>私域沟通的承接工具</b>——嵌在客户与医生的企微对话里做增强，而不是替代对话</li>
+          <li><b>医生侧的患者资产台</b>——告诉他今天该管谁、为什么</li>
+          <li><b>舌象数据的用户端表达</b>——把模型能力翻译成用户看得懂的东西</li>
+        </ul>
+      </div>
+      <div class="n">
+        <div class="h">这个产品不是</div>
+        <ul>
+          <li><b>独立获客的流量入口（短期）</b>——不另起炉灶抢投放、抢搜索，用户仍来自现有私域</li>
+          <li><b>第二个问诊入口</b>——在医生数量上我们打不过 13 万注册医师</li>
+          <li><b>更聪明的健康问答</b>——这是蚂蚁阿福（1.5 亿用户、免费）的战场</li>
+          <li><b>健康社区 / 内容平台</b>——流量生意不是我们的能力项</li>
+          <li><b>给医生做的电子病历</b>——不替代现有工作台，只做它不做的事</li>
+          <li><b>保健品商城</b>——一旦变成货架，信任就没了</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>2.5 产品分三层：数据决定能不能做，陪伴决定用不用，交易决定赚不赚</h3>
+
+    <div class="stack">
+      <div class="stack-row l0">
+        <div class="sl">L0 数据底座</div>
+        <div class="sr">
+          <b>舌象档案（结构化）· 症状记录 · 用药打卡 · 问诊记录</b>
+          这一层用户几乎“看不见”，但它是一切的前提。没有结构化的、可纵向对比的舌象数据，上面两层都只是壳子。也是投入最重、最容易被低估的一层。
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="sl">L1 陪伴层</div>
+        <div class="sr">
+          <b>趋势曲线 · 体质解读 · 节气与换季提醒 · AI 伙伴 · 疗程小结</b>
+          用户日常接触的面。它决定“用户会不会主动打开”。必须做到：不花钱也能用、每次用都有新信息、不用被推销。
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="sl">L2 交易层</div>
+        <div class="sr">
+          <b>问诊 · 开方 · 支付 · 复诊 · 复购</b>
+          现有链路，不需要重建，需要被 L0/L1 <em>包起来</em>。同样的交易，入口从“广告”变成“我的档案提示我该复诊了”，转化率和客单都会不一样。
+        </div>
+      </div>
+    </div>
+
+    <h3>2.6 场景优先级</h3>
+    <p>不要一次做全。按“钱在哪里、数据在哪里、谁有意愿”排序，先做能验证闭环的那一段。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:56px">优先级</th><th>场景</th><th>为什么先做这个</th><th>首版验证指标</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color:var(--alert)">P0</b></td>
+            <td><b>已付费患者的疗程陪伴 + 疗程结束承接</b></td>
+            <td>钱在这里；有疗前基线数据（报告）；医生有明确意愿；直接作用于复购这个最痛的指标</td>
+            <td>疗程完成率、30/60 天复购率</td>
+          </tr>
+          <tr>
+            <td><b style="color:var(--warm)">P1</b></td>
+            <td><b>高意向未付费人群的“观察期”</b></td>
+            <td>30 万人的主力；决策门槛最高，最需要一个“不花钱的中间态”；也是把沉默变可运营的关键</td>
+            <td>观察期 → 问诊转化率、次月留存</td>
+          </tr>
+          <tr>
+            <td><b>P2</b></td>
+            <td><b>沉默长尾的唤醒</b></td>
+            <td>规模最大但意愿最低，适合用最低成本方式（数据驱动内容）慢养，不投入重资源</td>
+            <td>唤醒响应率、回流率</td>
+          </tr>
+          <tr>
+            <td><b>P3</b></td>
+            <td><b>泛健康人群拉新</b></td>
+            <td>与蚂蚁阿福正面竞争，投入产出比最差；等前三层跑通、口碑形成后再做</td>
+            <td>工具使用 → 加微转化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:13.5px;color:var(--ink2)">这个排序有一个反直觉的地方：<strong>最该先做的不是 30 万沉默用户，而是已经付过钱的那批人。</strong>因为沉默用户缺的是“信任”，而信任只能由“看见效果的人”生产出来——先让付费患者成为效果的证据，再去说服沉默用户，成本会低一个量级。</p>
+  </div>
+</section>
+
+<!-- ================= 三、落地建议 ================= -->
+<section id="action" style="background:#F6F4EE;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>落地建议</h2></div>
+    <p class="sec-sub">从分析到动作，只给五件事，按顺序做。每一件都标注了“做什么、为什么是它、怎么判断做对了”。</p>
+
+    <div class="tbl-wrap" style="background:var(--card)">
+      <table>
+        <thead><tr><th style="width:40px">#</th><th style="width:190px">动作</th><th>具体做什么</th><th style="width:210px">验证标准</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1</b></td>
+            <td><b>把舌象报告变成档案</b><br><span style="font-size:12px;color:var(--ink3)">地基，必须先做</span></td>
+            <td>报告结构化落库（部位 / 特征 / 证型 / 程度分），用户可回看、可对比；报告结论补上“严重程度 + 下一步做什么”。这一层不做，后面全是沙上建塔。</td>
+            <td>档案留存率 &gt; 60%；30 天内二次查看率 &gt; 25%</td>
+          </tr>
+          <tr>
+            <td><b>2</b></td>
+            <td><b>压缩问诊：30–40 轮 → 10 轮</b><br><span style="font-size:12px;color:var(--ink3)">体验与人力双赢</span></td>
+            <td>结构化问诊表（可存草稿、进度可见）+ 主诉锚点 + AI 预问诊追问关键项 + 医生只看摘要与差异项。首条企微消息改为“带报告结论的价值交付”（不再让用户重发舌象），资质背书改成可验证的凭据；忙时由 AI 先接住并给首响承诺。</td>
+            <td>单次问诊时长 &lt; 1.5 小时；医助人均日处理量 +30%</td>
+          </tr>
+          <tr>
+            <td><b>3</b></td>
+            <td><b>疗程陪伴：打卡 + 追访 + 小结</b><br><span style="font-size:12px;color:var(--ink3)">P0 场景，钱在这里</span></td>
+            <td>Day1/3/7 主动关怀（签收即触发）+ 用药提醒与打卡 + 用药说明卡片 + 常见反应知识库与反馈入口；每 2 周生成“疗程小结”（变化、原因、下一步）。把医助的跟进重心从“只跟初诊”拉回疗程内与复诊节点。</td>
+            <td>首月疗程完成率提升；30/60 天复购率提升</td>
+          </tr>
+          <tr>
+            <td><b>4</b></td>
+            <td><b>复诊与转介绍：让档案替你约复诊</b><br><span style="font-size:12px;color:var(--ink3)">复购与口碑的第二个增长点</span></td>
+            <td>疗程结束生成“复诊节点”（2 周后 / 换季 / 易复发期），到期自动推送疗程小结 + 舌象对比，并给用户三选一（现在复诊 / N 周后提醒 / 转入维护）；复诊凭档案只确认“哪里变了”。转介绍做成带档案的分享链接（医生名片 + 脱敏疗程小结），亲友舌诊后自动关联推荐人。</td>
+            <td>疗程结束 30 天内复诊率提升；转介绍占新增用户比例 &gt; 10%</td>
+          </tr>
+          <tr>
+            <td><b>5</b></td>
+            <td><b>分层运营：用数据唤醒，不用活动唤醒</b><br><span style="font-size:12px;color:var(--ink3)">30 万人的解法</span></td>
+            <td>按“高意向未付费 / 疗程中断 / 已愈维护 / 长期沉默”四层打标签，配四套内容策略；唤醒内容一律从“他的舌象变化”切入，而不是节日问候与活动通知。</td>
+            <td>沉默用户 90 天回访响应率 &gt; 8%；中断挽回率 &gt; 20%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink2);margin-top:24px;line-height:1.9">
+      <strong>最后一句判断：</strong>这件事的成败不在“功能做了多少”，而在“用户会不会在没有任何人催他的情况下，自己打开它”。如果做不到这一点，加再多功能也只是把 30 万个沉默用户，变成 30 万个装了 App 的沉默用户。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <strong style="color:var(--ink2)">数据来源：</strong>企业公开披露与行业研究（甘之草 / 誉研堂 / 固生堂 / 智云健康招股书与财报、弗若斯特沙利文、QuestMobile）、Omada Health 与 Livongo/Teladoc 公开财报与电话会、蚂蚁集团官方发布、CGM 相关临床与系统综述研究。<br>
+      体验地图与商业模式部分基于榕树家现有链路（AI 舌诊 → 企微私域 → 医生问诊 → 开方履约）的业务现况推演，部分量化指标为行业参照值，需以内部实际数据校准。<br>
+      体验地图痛点已结合数据库快照（2026-12-22）逐条校验：本图结构性痛点中数据支持 9 条、数据部分支持 8 条，3 条已按数据反证改写，6 条待补埋点、1 条物流信息新增待验证；另 9 条运营侧反馈来自工作簿 4。逐条证据见《用户旅程痛点_数据验证报告》（履约用药抽样已由 18 单扩至 100 单，2026-12-23）。</p>
+  </div>
+</footer>
+
+</body>
+</html>
